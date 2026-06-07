@@ -1,0 +1,552 @@
+\chapter{Metodologia}
+Esta pesquisa caracteriza-se como exploratória e aplicada, com abordagem qualitativa e comparativa, utilizando o estudo de caso como método de investigação. O estudo de caso foi adotado por, segundo \citeonline{yin2017}, possibilitar a investigação de um fenômeno contemporâneo em um contexto real, permitindo analisar a utilização de Modelos de Linguagem de Grande Escala (LLMs) e técnicas de engenharia de prompt na geração automatizada de scripts de testes de acessibilidade em plataformas governamentais reais.
+
+Como objeto de estudo, foram selecionados o Portal da Transparência de Pernambuco e o Portal do Governo de Pernambuco, ambos escolhidos por disponibilizarem funcionalidades de acessibilidade voltadas à adaptação da interface para diferentes perfis de usuários. A pesquisa buscou analisar como modelos de linguagem de grande escala (LLMs) podem auxiliar na construção de scripts automatizados para validação dessas funcionalidades.
+
+A metodologia foi organizada em quatro etapas principais, conforme apresentado na Figura \ref{tab:Metodologia}.
+
+\begin{figure}[H]
+    \centering
+    \caption{Metodologia do trabalho}
+    
+    \includegraphics[width=1\textwidth]{images/metodologia.png}
+    \label{tab:Metodologia}
+    
+    \small Fonte: A autora, 2026.
+\end{figure}
+
+\section{Preparação do Ambiente - Etapa 1}
+
+\subsection{Definição de Stack}
+
+Na primeira etapa, foi realizada a definição da stack tecnológica utilizada no desenvolvimento da pesquisa. Para a implementação dos testes automatizados, foi adotado o framework Cypress, escolhido por oferecer recursos voltados à automação de testes end-to-end em aplicações web.
+
+A linguagem JavaScript foi utilizada para o desenvolvimento das ações, validações e demais componentes dos scripts automatizados. Para a definição dos cenários de teste, foi adotada a abordagem Behavior-Driven Development (BDD), utilizando a linguagem Gherkin para a descrição dos fluxos em linguagem natural e o Cucumber para integrar os cenários escritos em arquivos "feature" à implementação dos testes automatizados.
+
+Além disso, foi empregado o padrão de projeto Page Object Model (POM), com o objetivo de organizar os elementos da interface e os métodos de interação em estruturas reutilizáveis, favorecendo a manutenção e a legibilidade dos scripts
+
+Por fim, o modelo Gemini 3 Flash (Tier Pago) foi utilizado como Largue Language Model (LLM) para a geração dos scripts automatizados analisados ao longo do estudo.
+
+\subsection{Definição dos Critérios de Avaliação}
+
+Os critérios de avaliação, posteriormente utilizados na análise comparativa entre os scripts automatizados elaborados manualmente e os scripts gerados pela LLM, tiveram como objetivo verificar a quanlidade e a aderência dos artefatos produzidos em relação ao comportamento das plataformas analisadas, além da capacidade da ferramenta em gerar códigos automatizados.
+
+Os aspectos de legibilidade e facilidade de manutenção foram utilizados para verificar se os scripts apresentavam uma organização clara, nomenclatura compreensível e estrutura compatível com as boas práticas de automação. Esses critérios permitiram avaliar o nível de compreensão e manutenção dos artefatos produzidos.
+
+Também foram analisados a quantidade de ajustes manuais necessários e a utilização de seletores corretos. Esses critérios tiveram como objetivo identificar o grau de intervenção humana exigido após a geração dos scripts, considerando correções em seletores, adequações de lógica, ajustes de configuração e outras modificações necessárias para deixar os testes executáveis.
+
+Por fim, foram avaliados o tempo de execução dos testes e a validação das funcionalidades de acessibilidade. Para isso, verificou-se se os scripts eram capazes de validar corretamente os comportamentos relacionados ao aumento e diminuição de fonte, aplicação de escala de cinza e de contraste negativo.
+
+\subsection{Definição das Plataformas Governamentais para Validação de Acessibilidade}
+
+Com o objetivo de avaliar a capacidade das LLMs na geração de scripts automatizados para funcionalidades de acessibilidade, foram selecionadas duas plataformas governamentais do Estado de Pernambuco: o Portal da Transparência de Pernambuco e o Portal do Governo de Pernambuco. A escolha dessas plataformas ocorreu devido à disponibilidade de recursos de acessibilidade voltados à personalização da interface, permitindo a elaboração de cenários de teste relacionados à persistência e validação dessas funcionalidades durante a navegação.
+
+Além disso, por serem canais de acesso a informações, é importante que esses portais garantam a acessibilidade e a inclusão digital de diferentes perfis de usuários.
+
+\subsubsection{Acessibilidade do Portal da Transparência de Pernambuco}
+
+\begin{figure}[H]
+    \centering
+    \caption{Interface de acessibilidade do Portal da Transparência de Pernambuco}
+    
+    \includegraphics[width=0.4\textwidth]{images/acessibilidade.png}
+    \label{fig:portalTransp}
+    
+    \small Fonte: A autora, 2026.
+\end{figure}
+
+O Portal da Transparência de Pernambuco possui uma interface que atende às principais recomendações de acessibilidade indicadas pelas Diretrizes de Acessibilidade de Conteúdo Web (W3C), visando garantir maior inclusão no acesso às informações públicas.
+
+A plataforma dispõe de recursos que permitem a personalização da experiência do usuário, como botões para aumento e diminuição da fonte, aplicação de escala de cinza e ativação de contraste negativo, garantindo o ajuste da visibilidade dos textos e conteúdo do Portal conforme as necessidades. Além disso, a plataforma oferece funcionalidades como mapa do site e navegação por meio de teclas de atalho, permitindo a interação sem o auxílio de mouse.
+
+Outro recurso importante é a integração com a ferramenta VLibras, que traduz conteúdos digitais do Português para a Língua Brasileira de Sinais (Libras), tornando a plataforma acessível também para pessoas com deficiência auditiva.
+
+O foco deste trabalho será limitado às funcionalidades de acessibilidade relacionadas ao ajuste de tamanho de fonte, escala de cinza e contraste negativo.
+
+\subsubsection{Acessibilidade do Portal do Governo de Pernambuco}
+
+\begin{figure}[H]
+    \centering
+    \caption{Interface de acessibilidade do Portal da Transparência de Pernambuco}
+    
+    \includegraphics[width=0.5\textwidth]{images/acessibilidade_pe_gov_pe.png}
+    \label{fig:portalGov}
+    
+    \small Fonte: A autora, 2026.
+\end{figure}
+
+O Portal do Governo de Pernambuco também possui uma interface voltada para a acessibilidade dos usuários, como é possível observar na imagem acima, porém com uma quantidade mais limitada de recursos quando comparado ao Portal da Transparência de Pernambuco.
+A plataforma disponibiliza funcionalidades de aumento e diminuição de fonte, além da ativação de contraste negativo, permitindo que os usuários ajustem a visualização do conteúdo conforme suas necessidades de leitura e visibilidade.
+No entanto, o Portal não possui outros recursos adicionais de acessibilidade, como escala de cinza, mapa do site acessível, teclas de atalho ou integração com ferramentas de tradução em Libras, tornando sua estrutura de acessibilidade mais simplificada em relação ao Portal da Transparência de Pernambuco.
+
+\subsection{Definição dos Cenários e Fluxos de Teste}
+
+Ainda nesta etapa, foram definidos os cenários de teste relacionados às funcionalidades de acessibilidade dos portais selecionados. Os scripts manuais foram desenvolvidos com o objetivo de servir como referência para a comparação com os artefatos gerados pelas LLMs, sendo estruturados com Cypress, Cucumber, Gherkin e Page Object Model, seguindo boas práticas de organização, reutilização de código e manutenção.
+
+Durante a elaboração dos scripts, os cenários passaram por adaptações decorrentes de limitações técnicas identificadas durante a implementação e execução dos testes automatizados.
+
+\subsubsection{Portal da Transparência de Pernambuco}
+
+Inicialmente, foram definidos quatro cenários de teste que combinavam a validação das funcionalidades de acessibilidade com fluxos de negócio existentes no Portal da Transparência de Pernambuco. A proposta consistia em validar recursos como aumento e diminuição de fonte, escala de cinza, contraste negativo, reinicialização da interface e mapa do site durante a execução de consultas reais disponibilizadas pelo portal.
+
+O primeiro cenário previa a ativação dos recursos de aumento e diminuição de fonte, seguida da navegação pelo módulo de despesas públicas. Além da validação das alterações visuais, o fluxo incluía a consulta das despesas gerais e a verificação da regra de negócio em que o valor da despesa fixada atualizada deveria ser superior ao valor da despesa empenhada.
+
+O segundo cenário combinava a utilização da funcionalidade de escala de cinza com consultas relacionadas às receitas estaduais, incluindo a aplicação de filtros e validação dos resultados retornados pela plataforma.
+
+O terceiro cenário envolvia a ativação do contraste negativo, aumento de fonte e posterior reinicialização das configurações de acessibilidade. Em seguida, seriam executadas consultas relacionadas às licitações e contratos.
+
+Por fim, o quarto cenário utilizava o mapa do site como ponto de navegação para acessar funcionalidades relacionadas à Gestão Estadual e Responsabilidade Fiscal, realizando consultas e validações dos dados apresentados.
+
+\paragraph{Fluxo 1}
+
+Durante a implementação desses cenários, foi identificado um desafio relacionado à utilização de iframes pelo Portal da Transparência de Pernambuco. Parte significativa das consultas e relatórios disponibilizados pela plataforma é carregada por meio de componentes externos incorporados ao portal através de iframes, muitos deles provenientes de serviços de Business Intelligence hospedados em domínios distintos da aplicação principal.
+
+Essa característica gerou limitações para a automação dos testes utilizando Cypress, uma vez que a ferramenta possui restrições para interação com elementos localizados em iframes de origem diferente da aplicação principal devido às políticas de segurança entre domínios. Como consequência, não foi possível realizar a validação direta de diversos elementos previstos nos cenários originalmente definidos.
+
+As tentativas de interação com esses componentes resultaram em falhas de execução, inviabilizando a automação completa dos fluxos de negócio inicialmente planejados. Dessa forma, foi necessário redefinir os cenários de teste para concentrar a validação exclusivamente nas funcionalidades de acessibilidade presentes na interface principal do portal.
+
+\paragraph{Problemas com Iframe}
+
+Durante a implementação desses cenários, foi identificado um desafio relacionado à utilização de iframes pelo Portal da Transparência de Pernambuco. Parte significativa das consultas e relatórios disponibilizados pela plataforma é carregada por meio de componentes externos incorporados ao portal através de iframes, muitos deles provenientes de serviços de Business Intelligence hospedados em domínios distintos da aplicação principal.
+
+Essa característica gerou limitações para a automação dos testes utilizando Cypress, uma vez que a ferramenta possui restrições para interação com elementos localizados em iframes de origem diferente da aplicação principal devido às políticas de segurança entre domínios \cite{cypress2026}. Como consequência, não foi possível realizar a validação direta de diversos elementos previstos nos cenários originalmente definidos.
+
+As tentativas de interação com esses componentes resultaram em falhas de execução, inviabilizando a automação completa dos fluxos de negócio inicialmente planejados. Dessa forma, foi necessário redefinir os cenários de teste para concentrar a validação exclusivamente nas funcionalidades de acessibilidade presentes na interface principal do portal.
+
+\paragraph{Fluxo 2}
+
+Após a identificação das limitações relacionadas aos iframes, os cenários foram modificados para validar a persistência das configurações de acessibilidade durante a navegação entre as páginas do portal.
+
+Os fluxo de validação passou a contemplar as funcionalidades de aumento e diminuição de fonte, escala de cinza e contraste negativo, seguida da navegação pelas seções de despesa, receitas, rescursos humanos, licitações e contratos, responsabilidade fiscal, gestão estadual e participação cidadã do menu de barra superior do sistema. O objetivo foi verificar se as alterações permaneciam mesmo após a troca de páginas, reproduzindo um comportamento real de utilização da plataforma.
+
+Essa reformulação permitiu a construção de cenários totalmente automatizáveis, mantendo o foco da pesquisa na avaliação das funcionalidades de acessibilidade e na comparação entre os scripts desenvolvidos manualmente e aqueles gerados pelas LLMs.
+
+\subsubsection{Portal do Governo de Pernambuco}
+
+Para o Portal do Governo de Pernambuco foi adotada uma estratégia semelhante à utilizada na versão final dos cenários do Portal da Transparência.
+
+\paragraph{Fluxo}
+
+Os fluxo do teste foi estruturado para validar as funcionalidades de aumento e diminuição de fonte e contraste negativo durante a navegação entre diferentes páginas acessadas pelo menu principal.
+
+Os cenários contemplaram a ativação dos recursos de acessibilidade, a navegação pelas seções de serviços, notícias e governo, além da verificação da persistência das alterações visuais ao longo da navegação. Como mencionando anteriormente, diferentemente do Portal da Transparência, essa plataforma não disponibiliza da funcionalidade escala de cinza, o que resultou em um conjunto mais reduzido de cenários de teste.
+
+Os scripts produzidos nessa etapa constituíram os artefatos de referência utilizados posteriormente na análise comparativa com os scripts gerados pelas LLMs.
+
+\subsection{Elaboração Manual dos Scrips Automatizados}
+
+
+\subsubsection{Portal da Transparência de Pernambuco}
+
+\begin{table}[H]
+    \centering
+    \caption{Principais componentes do projeto de automação do Portal da Transparência de Pernambuco}
+    \label{tab:projetoPT}
+    \renewcommand{\arraystretch}{1.5}
+
+     \begin{tabular}{|p{4cm}|p{4cm}|p{7cm}|}
+        \hline
+        \textbf{Componente} &
+        \textbf{Responsabilidade} &
+        \textbf{Trecho do Script} \\
+        \hline
+
+        Estrutura de Arquivos &
+        Organização dos arquivos do projeto &
+        \texttt{cypress/} \newline
+        \texttt{├── e2e/} \newline
+        \texttt{│ └──\_acessibilidade.feature} \newline
+        \texttt{├── support/} \newline
+        \texttt{│ ├── pages/} \newline
+        \texttt{│ │ ├── acessibilidade.page.js} \newline
+        \texttt{│ │ └── consultas.page.js} \newline
+        \texttt{│ └── step\_definitions/} \newline
+        \texttt{│ │ ├── acessibilidade.js} \newline
+        \texttt{│ │ └── consultas.js}
+        \\
+        \hline
+
+        Arquivo  \newline
+        portal\_da\_ \newline
+        transparencia\_ \newline
+        acessibilidade.feature
+        &
+        Definição dos cenários de teste em Gherkin.
+        &
+        \texttt{Cenário: Validação do menu de acessibilidade} \newline
+        \texttt{├── Quando clica em AUMENTAR TEXTO} \newline
+        \texttt{├── Então o tamanho da fonte deve ser aumentado}
+        \\
+        \hline
+
+        Arquivo  \newline 
+        acessibilidade.page.js
+        &
+        Implementação das interações e validações relacionadas aos recursos de acessibilidade.
+        &
+        \texttt{clicaAumentarTexto()} \newline
+        \texttt{├── ...} \newline
+        \texttt{├── cy.get('.pojo...').click()} \newline
+        \texttt{\}}
+        \\
+        \hline
+
+        Arquivo  \newline
+        consultas.page.js
+        &
+        Implementação da navegação pelos módulos do portal.
+        &
+        \texttt{clicaDespesas()} \newline
+        \texttt{├── cy.get('\#menu-item-4548 ...').click()} \newline
+        \texttt{\}}
+        \\
+        \hline
+
+        Arquivo  \newline
+        acessibilidade.js
+        &
+        Associação entre os passos Gherkin e os métodos do Page Object.
+        &
+        \texttt{Quando('clica em AUMENTAR TEXTO')} \newline
+        \texttt{├── acessibilidadePage. } \newline
+        \texttt{│ └── clicaAumentarTexto();} \newline
+        \texttt{\})}
+        \\
+        \hline
+
+        Arquivo  \newline
+        consultas.js
+        &
+        Implementação dos passos de navegação da aplicação.
+        &
+        \texttt{Quando('o usuário clica em DESPESAS')} \newline
+        \texttt{├── consultasPage.clicaDespesas();} \newline
+        \texttt{\})}
+        \\
+        \hline
+
+    \end{tabular}
+
+    \small Fonte: A autora, 2026.
+    \label{tab:projetoPT}
+\end{table}
+
+Conforme apresentado na Tabela \ref{tab:projetoPT}, o projeto de automação desenvolvido para o Portal da Transparência de Pernambuco foi estruturado  visando promover maior organização, reutilização de código e facilidade de manutenção.
+
+O arquivo "portal\_da\_transparencia\_acessibilidade.feature" foi utilizado para descrever o cenário de teste em linguagem Gherkin, representando o comportamento esperado das funcionalidades de acessibilidade durante a navegação entre os módulos do portal. Nesse cenário, foram contempladas ações relacionadas ao aumento e diminuição do tamanho da fonte, aplicação de escala de cinza, ativação de contraste negativo e validação da persistência dessas configurações ao longo da navegação.
+
+As interações e validações dos recursos de acessibilidade foram centralizadas no arquivo "acessibilidade.page.js". Nesse componente foram implementados métodos responsáveis pela abertura do menu de acessibilidade, acionamento dos recursos disponíveis e validações das alterações visuais da interface. Para a funcionalidade de aumento e diminuição da fonte, foi adotada uma estratégia baseada na comparação da altura do elemento "body" antes e após a execução da ação, utilizando o método "getBoundingClientRect()". Já para a validação da escala de cinza e do contraste negativo, foram realizadas verificações sobre propriedades CSS e sobre a visibilidade de elementos gráficos e textuais da aplicação, garantindo que os conteúdos permanecessem acessíveis ao usuário após a aplicação dos filtros visuais.
+
+A navegação entre os módulos do portal foi implementada no arquivo "consultas.page.js", no qual foram implementados os seletores e métodos responsáveis pelo acesso às páginas Despesas, Receitas, Recursos Humanos, Licitações e Contratos, Responsabilidade Fiscal, Gestão Estadual e Participação Cidadã. Essa separação permitiu isolar as regras de navegação das validações de acessibilidade, favorecendo a modularização da solução.
+
+Os arquivos "acessibilidade.js" e "consultas.js" foram responsáveis pela implementação dos Step Definitions, estabelecendo a ligação entre os passos definidos em Gherkin e os métodos implementados nos respectivos Page Objects. Dessa forma, os cenários descritos na linguagem de negócio puderam ser executados automaticamente pelo Cypress, mantendo uma estrutura alinhada às boas práticas de automação orientada por comportamento.
+
+Durante a execução do cenário relacionado à validação do contraste negativo, foi identificado um comportamento que impactou a estabilidade da automação. Mesmo a funcionalidade de contraste negativo sendo aplicada corretamente à interface, alguns elementos da página não ficaram visíveis, atrapalhando a experiência do usuário. 
+
+Como consequência, as asserções de visibilidade implementadas no Cypress retornavam erro, uma vez que os elementos continuavam presentes no DOM, porém ocultos ao usuário. Nesse contexto, o script cumpriu seu papel ao identificar uma inconsistência na experiência de navegação com o contraste negativo habilitado, evidenciando que a funcionalidade não preservava integralmente a acessibilidade da interface durante a navegação. 
+
+Dessa forma, o cenário evidenciou a capacidade dos testes automatizados de atuar não apenas como validação funcional, mas também como apoio à identificação de defeitos relacionados à usabilidade e acessibilidade da aplicação.
+
+\subsubsection{Portal do Governo de Pernambuco}
+
+\begin{table}[H]
+    \centering
+    \caption{Estrutura do Projeto para o Portal do Governo de Pernambuco}
+    \renewcommand{\arraystretch}{1.5}
+
+    \begin{tabular}{|p{4cm}|p{4cm}|p{7cm}|}
+        \hline
+        \textbf{Componente} &
+        \textbf{Responsabilidade} &
+        \textbf{Trecho do Script} \\
+        \hline
+
+        Estrutura de Arquivos &
+        Organização dos arquivos do projeto &
+        \texttt{cypress/} \newline
+        \texttt{├── e2e/} \newline
+        \texttt{│ └── gov\_pe\_acessibilidade.feature} \newline
+        \texttt{├── support/} \newline
+        \texttt{│ ├── pages/} \newline
+        \texttt{│ │ ├── acessibilidade.page.js} \newline
+        \texttt{│ │ └── consultas.page.js} \newline
+        \texttt{│ └── step\_definitions/} \newline
+        \texttt{│ │ ├── acessibilidade.js} \newline
+        \texttt{│ │ └── consultas.js}
+        \\
+        \hline
+
+        Arquivo \newline
+        gov\_pe\_ \newline
+        acessibilidade.feature &
+        Definição dos cenários de teste em Gherkin &
+        \texttt{Cenário: Validação do menu de} \newline
+        \texttt{acessibilidade no Gov PE} \newline
+        \texttt{Quando clica em AUMENTAR TEXTO} \newline
+        \texttt{E clica em CONTRASTE NEGATIVO}
+        \\
+        \hline
+
+        Arquivo \newline
+        acessibilidade.page.js &
+        Interações e validações dos recursos de acessibilidade &
+        \texttt{clicaAumentarTexto() \{} \newline
+        \texttt{├── ...} \newline
+        \texttt{└── cy.get('[aria-label=...]')}
+        \texttt{│ └── .click();} \newline
+        \texttt{\}}
+        \\
+        \hline        
+
+        Arquivo \newline
+        consultas.page.js &
+        Navegação pelos menus do Portal do Governo &
+        \texttt{clicaServicos() \{} \newline
+        \texttt{├── cy.get('a.css-883erp[href...]')} \newline
+        \texttt{│ └── .click();} \newline
+        \texttt{\}}
+        \\
+        \hline
+
+        Arquivo \newline
+        Step Definitions \newline
+        de Acessibilidade &
+        Implementação das ações e validações automatizadas &
+        \texttt{Quando('clica em AUMENTAR TEXTO')} \newline
+        \texttt{├── acessibilidadePage.} \newline
+        \texttt{│ └── clicaAumentarTexto();} \newline
+        \texttt{\})}
+        \\
+        \hline
+
+        Arquivo \newline
+        Step Definitions \newline
+        de Consultas &
+        Implementação dos passos de navegação &
+        \texttt{Quando('o usuário clica em} \newline
+        \texttt{SERVIÇOS')} \newline
+        \texttt{├── consultasPage.} \newline
+        \texttt{│ └── clicaServicos();} \newline
+        \texttt{\}}
+        \\
+        \hline
+
+    \end{tabular}
+
+    \small Fonte: A autora, 2026.
+    \label{tab:projetoGOV}
+
+\end{table}
+
+Conforme apresentado na Tabela \ref{tab:projetoGOV}, o projeto de automação desenvolvido para o Portal do Governo de Pernambuco também foi estruturado com base na combinação entre BDD, Gherkin, Cypress e o padrão Page Object Model, mantendo a mesma organização arquitetural adotada no Portal da Transparência de Pernambuco para facilitar a comparação entre os resultados obtidos.
+
+O arquivo "gov\_pe\_acessibilidade.feature" foi utilizado para descrever os cenários de validação das funcionalidades de acessibilidade presentes na plataforma. Os testes contemplaram ações de aumento e diminuição de fonte, ativação e desativação do contraste negativo e navegação pelos menus Serviços, Notícias, Governo e Início, verificando a persistência das preferências de acessibilidade ao longo da utilização do portal.
+
+No arquivo "acessibilidade.page.js" foram implementados os métodos responsáveis pelas interações com os controles de acessibilidade e pelas validações das alterações visuais da interface. Diferentemente da estratégia utilizada no Portal da Transparência, a validação do aumento e da redução da fonte foi realizada por meio da captura e comparação direta da propriedade CSS "font-size" dos elementos da página, uma vez que o comportamento do portal era o aumento da fonte e não do "body" da plataforma. Para isso, foi utilizado o método "window.getComputedStyle()", permitindo a obtenção dos valores numéricos da fonte antes e após a aplicação das alterações de acessibilidade.
+
+As funcionalidades de navegação foram implementadas no arquivo "consultas.page.js", responsável por implementar os seletores e métodos de acesso às diferentes páginas do portal. Essa abordagem permitiu centralizar as interações com os elementos da interface e reduzir o impacto de possíveis alterações estruturais da aplicação.
+
+Por fim, os arquivos de Step Definitions foram utilizados para associar os passos descritos em linguagem Gherkin às implementações dos respectivos Page Objects. Essa separação contribuiu para a legibilidade dos cenários, além de favorecer a manutenção dos scripts e a reutilização das funcionalidades implementadas ao longo do projeto.
+
+Durante a execução dos cenários elaborados para o Portal do Governo de Pernambuco não foram identificadas falhas relacionadas à navegação ou à aplicação dos recursos de acessibilidade avaliados. As funcionalidades de aumento e diminuição de fonte, bem como a ativação e desativação do contraste negativo, permaneceram consistentes ao longo da navegação entre as páginas selecionadas. Dessa forma, todos os passos previstos nos cenários foram executados com sucesso, permitindo a validação completa dos comportamentos esperados pela automação.
+
+\section{Elaboração dos Prompts - Etapa 2}
+
+Na segunda etapa, foi desenvolvido o prompt experimental utilizado na interação com o Gemini. A construção do primeiro prompt adaptou as recomendações de \citeonline{oliveira2025} para engenharia de prompt, incluindo papel da LLM, tarefa que a LLM deve executar, definição de contexto, descrição detalhada do fluxo de teste, como é possível observar nos trechos de prompt na tabela abaixo.
+
+\begin{table}[H]
+\centering
+\caption{Trechos do primeiro prompt elaborado para o Portal de transparência de Pernambuco}
+\renewcommand{\arraystretch}{1.5}
+
+\begin{tabular}{|p{5cm}|p{5cm}|p{5cm}|}
+\hline
+\textbf{Componente do Prompt} & \textbf{Descrição} & \textbf{Trecho de Exemplo} \\
+\hline
+
+Papel do modelo &
+Define o comportamento esperado da LLM &
+``Você é um especialista em QA e automação de testes.'' \\
+\hline
+
+Objetivo &
+Define a tarefa que a LLM deve executar &
+``Gere um script de teste automatizado que valide o menu acessibilidade do Portal da Transparência de Pernambuco com base no fluxo abaixo'' \\
+\hline
+
+Contexto &
+Apresenta informações sobre o sistema e tecnologia utilizada &
+``Sistema: Portal da Transparência de Pernambuco; \newline
+Framework: Cypress; \newline
+Linguagem: JavaScript; \newline
+Padrão: Page Object, BDD, Gherkin; \newline
+Tipo: Teste E2E'' \\
+\hline
+
+Fluxo de teste &
+Descreve passo a passo das ações e validações &
+``1. O usuário acessa o portal da transparência; \newline
+2. Acessa o menu de acessibilidade; \newline
+3. Clica em...'' \\
+\hline
+
+\end{tabular}
+
+\small Fonte: A autora, 2026.
+
+\label{tab:prompt1}
+\end{table}
+Cada componente do prompt possui uma função específica. O papel do modelo foi de definir o comportamento da LLM, direcionando a resposta para o contexto de garantia de qualidade e automação de testes. O objetivo descreve a tarefa que deveria ser executada pelo modelo, especificando a geração de scripts automatizados para validação das funcionalidades de acessibilidade do Portal da Transparência de Pernambuco.
+
+O contexto foi utilizado para fornecer informações relacionadas ao sistema testado, às tecnologias empregadas e ao padrão de desenvolvimento esperado, incluindo o uso do Cypress, JavaScript, BDD, Gherkin e Page Object Model. Já o fluxo de teste foi responsável por descrever passo a passo as ações e validações esperadas durante a execução dos cenários automatizados.
+
+Essa divisão em componentes buscou tornar o prompt mais claro, permitindo reduzir ambiguidades e melhorar a qualidade dos scripts gerados pela LLM.
+
+\section{Execução dos Scripts Gerados pela LLM - Etapa 3}
+\begin{figure}[H]
+    \centering
+    \caption{Detalhes da metodologia utilizada na Execução dos Scripts Gerados pela LLM - Etapa 3}
+    
+    \includegraphics[width=1\textwidth]{images/metodologiaExecução.png}
+    \label{Metodologia}
+    
+    \small Fonte: A autora, 2026.
+\end{figure}
+
+Na terceira etapa, que está representada na imagem acima, o script gerado pela LLM para o Portal da Transparência, foi executado no ambiente de testes utilizando os cenários definidos anteriormente. Essa etapa foi organizada em iterações, permitindo refinar os prompts e ajustar os scripts conforme os problemas identificados durante a execução.
+
+No Portal da Transparência de Pernambuco, inicialmente foi executado o script gerado a partir do primeiro prompt. Após a identificação de muitas falhas relacionadas aos seletores, foi realizado um refinamento do prompt, seguido de uma nova geração e execução dos scripts para o Portal de Transparência de Pernambuco, como é detalhado na tabela abaixo.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\caption{Trechos do segundo prompt elaborado para o Portal de transparência de Pernambuco}
+
+\begin{tabular}{|p{5cm}|p{5cm}|p{5cm}|}
+\hline
+\textbf{Componente do Prompt} & \textbf{Descrição} & \textbf{Trecho de Exemplo} \\
+\hline
+
+Papel do modelo &
+Define o comportamento esperado da LLM &
+``Você é um especialista em QA e automação de testes.'' \\
+\hline
+
+Objetivo &
+Define a tarefa que a LLM deve executar &
+``Gere um script de teste automatizado que valide o menu acessibilidade do Portal da Transparência de Pernambuco com base no fluxo abaixo'' \\
+\hline
+
+Contexto &
+Apresenta informações sobre o sistema e tecnologia utilizada &
+``Sistema: Portal da Transparência de Pernambuco; \newline
+Framework: Cypress; \newline
+Linguagem: JavaScript; \newline
+Padrão: Page Object, BDD, Gherkin; \newline
+Tipo: Teste E2E'' \\
+\hline
+
+Fluxo de teste &
+Descreve passo a passo das ações e validações &
+``1. O usuário acessa o portal da transparência; \newline
+2. Acessa o menu de acessibilidade; \newline
+3. Clica em...'' \\
+\hline
+
+Elementos da interface &
+Fornece seletores e referências da UI &
+“<a data-action='resize-plus'>" \\
+\hline
+
+Restrições &
+Limita o comportamento da LLM para evitar erros &
+“Não inventar seletores” \\
+\hline
+
+Boas práticas &
+Define padrões esperados de código &
+“Usar boas práticas, validações e organização” \\
+\hline
+
+
+\end{tabular}
+
+\small Fonte: A autora, 2026.
+
+\label{tab:prompt2}
+\end{table}
+
+Com relação à primeira iteração, foram adicionados mais e componentes na estrutura do prompt 2. O componente “Elementos da interface” foi incluído para fornecer seletores e referências específicas da interface do sistema com o objetivo de diminuir problemas relacionados à identificação incorreta de elementos pela LLM.
+
+O componente “Restrições” foi utilizado para limitar determinados comportamentos da LLM durante a geração do código, com o objetivo de aumentar a precisão dos scripts gerados automaticamente. Já o componente “Boas práticas” teve como finalidade orientar a LLM quanto à organização do código, incentivando aproximar os scripts gerados das práticas recomendadas para automação de testes com Cypress, BDD e Page Object Model.
+
+Posteriormente, essa mesma estrutura de prompt refinada foi adaptada e aplicada ao Portal do Governo de Pernambuco, permitindo analisar o comportamento da LLM em um segundo ambiente governamental com recursos de acessibilidade diferentes. Os trechos do prompt 3 estão presentes na Tabela \ref{tab:prompt3}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\caption{Trechos do terceiro prompt elaborado para o Portal do Governo de Pernambuco}
+
+\begin{tabular}{|p{5cm}|p{5cm}|p{5cm}|}
+\hline
+\textbf{Componente do Prompt} & \textbf{Descrição} & \textbf{Trecho de Exemplo} \\
+\hline
+
+Papel do modelo &
+Define o comportamento esperado da LLM &
+``Você é um especialista em QA e automação de testes.'' \\
+\hline
+
+Objetivo &
+Define a tarefa que a LLM deve executar &
+``Gere um script de teste automatizado que valide o menu acessibilidade do Portal da Transparência de Pernambuco com base no fluxo abaixo'' \\
+\hline
+
+Contexto &
+Apresenta informações sobre o sistema e tecnologia utilizada &
+``Sistema: Portal do Governo de Pernambuco; \newline
+Framework: Cypress; \newline
+Linguagem: JavaScript; \newline
+Padrão: Page Object, BDD, Gherkin; \newline
+Tipo: Teste E2E'' \\
+\hline
+
+Fluxo de teste &
+Descreve passo a passo das ações e validações &
+``1. Acessa o portal do Governo de Pernambuco; \newline
+2. Clica em AUMENTAR TEXTO; \newline
+3. Clica em...'' \\
+\hline
+
+Elementos da interface &
+Fornece seletores e referências da UI &
+“<a href="/app/catalog/carta-de-servicos" class="css-883erp">Serviços</a>" \\
+\hline
+
+Restrições &
+Limita o comportamento da LLM para evitar erros &
+“Não inventar seletores” \\
+\hline
+
+Boas práticas &
+Define padrões esperados de código &
+“Usar boas práticas, validações e organização” \\
+\hline
+
+
+\end{tabular}
+
+\small Fonte: A autora, 2026.
+
+\label{tab:prompt3}
+\end{table}
+
+\section{Avaliação dos Resultados - Etapa 4}
+
+Na quarta etapa, foi realizada a análise comparativa entre os scripts elaborados manualmente e os scripts gerados pela LLM. A avaliação considerou critérios previamente definidos durante a preparação do ambiente, permitindo verificar o nível de aderência das soluções geradas automaticamente em relação à estrutura esperada.
+
+A comparação envolveu aspectos como legibilidade, necessidade de ajustes manuais, tempo de execução e esforço de manutenção.
+
+Além disso, também foi realizada a comparação entre os prompts utilizados nas iterações 1 e 2, buscando identificar como o refinamento das instruções impactou a qualidade dos scripts gerados.
+
+Os resultados obtidos foram organizados em tabelas comparativos, registros de execução e análises descritivas, permitindo identificar vantagens, limitações e contribuições da utilização de engenharia de prompt na automação de testes end-to-end voltados à acessibilidade em plataformas governamentais.

@@ -1,0 +1,231 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[{ACM} e {IEEE} 2025]{aiware2025}
+\abntrefinfo{{ACM} e {IEEE}}{{ACM}; {IEEE}}{2025}
+{{ACM}; {IEEE}. \emph{AIware 2025: 2nd ACM/IEEE International Conference on
+  AIware}. 2025.
+Acesso em: 18 fev. 2026.
+Dispon{\'\i}vel em: \url{https://2025.aiwareconf.org/}.}
+
+\bibitem[Andrade et al. 2025]{de2025testes}
+\abntrefinfo{Andrade et al.}{ANDRADE et al.}{2025}
+{ANDRADE, L.~M. de et al. Testes de software em caixa de sil{\'i}cio: Uma nova
+  abordagem baseada em intelig{\^e}ncia artificial.
+\emph{ARAC{\^E}}, v.~7, n.~6, p. 35011--35037, 2025.}
+
+\bibitem[Barreiros et al. 2025]{barreiros2025}
+\abntrefinfo{Barreiros et al.}{BARREIROS et al.}{2025}
+{BARREIROS, L. et al. Visual studio code e produtividade no desenvolvimento de
+  software.
+\emph{Revista de Engenharia de Software}, 2025.}
+
+\bibitem[Baruffaldi et al. 2020]{baruffaldi2020}
+\abntrefinfo{Baruffaldi et al.}{BARUFFALDI et al.}{2020}
+{BARUFFALDI, S. et al. \emph{Identifying and measuring developments in
+  artificial intelligence: making the impossible possible}. Paris: OECD, 2020.
+  Acesso em: 22 out. 2025. Dispon{\'\i}vel em:
+  \url{https://www.oecd.org/en/publications/identifying-and-measuring-developments-in-artificial-intelligence\_5f65ff7e-en.html}.}
+
+\bibitem[Bernardo e Kon 2008]{bernardo2008}
+\abntrefinfo{Bernardo e Kon}{BERNARDO; KON}{2008}
+{BERNARDO, P.~C.; KON, F. A importância dos testes automatizados.
+\emph{Engenharia de Software Magazine}, v.~1, n.~3, p. 54--57, 2008.}
+
+\bibitem[Cabrol e Ávalos 2021]{cabrol2021}
+\abntrefinfo{Cabrol e Ávalos}{CABROL; ÁVALOS}{2021}
+{CABROL, M.; ÁVALOS, R. S. \emph{Quem tem medo da inteligência?:
+  Possibilidades e riscos da inteligência artificial no Estado digital}.
+  Washington: BID, 2021. Acesso em: 22 out. 2025. Dispon{\'\i}vel em:
+  \url{http://dx.doi.org/10.18235/0003012}.}
+
+\bibitem[Carvalho, Cagnin e Paiva 2025]{carvalho2025}
+\abntrefinfo{Carvalho, Cagnin e Paiva}{CARVALHO; CAGNIN; PAIVA}{2025}
+{CARVALHO, V. F.~d.; CAGNIN, M.~I.; PAIVA, D. M.~B. \emph{Avaliação de
+  Acessibilidade de Web Sites de Governos Estaduais do Brasil}. 2025.}
+
+\bibitem[Cohn 2009]{cohn2009}
+\abntrefinfo{Cohn}{COHN}{2009}
+{COHN, M. \emph{Succeeding with Agile: Software Development Using Scrum}.
+  [S.l.]: Addison-Wesley, 2009.}
+
+\bibitem[{Cucumber} 2024]{cucumber2024}
+\abntrefinfo{{Cucumber}}{{Cucumber}}{2024}
+{{Cucumber}. \emph{Cucumber Documentation}. 2024.
+Acesso em: 12 abr. 2026.
+Dispon{\'\i}vel em: \url{https://cucumber.io/docs}.}
+
+\bibitem[{Cypress Documentation} 2026]{cypress2026}
+\abntrefinfo{{Cypress Documentation}}{{Cypress Documentation}}{2026}
+{{Cypress Documentation}. \emph{Cross-origin Testing}. 2026.
+Acesso em: 12 abr. 2026.
+Dispon{\'\i}vel em:
+  \url{https://docs.cypress.io/app/guides/cross-origin-testing\#cross-origin-iframes}.}
+
+\bibitem[Dias 2023]{dias2023}
+\abntrefinfo{Dias}{DIAS}{2023}
+{DIAS, J. D.~C. \emph{Teste de Software com IA: Um Mapeamento Sistemático da
+  Literatura}. 2023.
+Acesso em: 22 out. 2025.}
+
+\bibitem[Elias 2023]{elias2023}
+\abntrefinfo{Elias}{ELIAS}{2023}
+{ELIAS, R. \emph{Gherkin e Cucumber --- mapeando os testes automatizados}.
+  2023.
+Acesso em: 12 abr. 2026.
+Dispon{\'\i}vel em:
+  \url{https://medium.com/opanehtech/gherkin-e-cucumber-mapeando-os-testes-automatizados-53232bf26e79}.}
+
+\bibitem[Faustino 2025]{faustino2025}
+\abntrefinfo{Faustino}{FAUSTINO}{2025}
+{FAUSTINO, N. d.~O.
+\emph{Processo automatização de teste para aplicações WEB: estudo de caso}.
+Disserta\c{c}\~{a}o (Mestrado) --- Universidade Federal de Uberlândia, 2025.
+  Acesso em: 19 abr. 2026.
+Dispon{\'\i}vel em:
+  \url{https://repositorio.ufu.br/bitstream/123456789/45852/1/ProcessoAutomatiza\%c3\%a7\%c3\%a3oTeste.pdf}.}
+
+\bibitem[{Google} 2025]{google2025gemini}
+\abntrefinfo{{Google}}{{Google}}{2025}
+{{Google}. \emph{Gemini: visão geral}. 2025.
+Acesso em: 12 abr. 2026.
+Dispon{\'\i}vel em: \url{https://gemini.google/br/overview/?hl=pt-BR}.}
+
+\bibitem[Ignácio, Oliveira e Francez 2024]{ignacio2024}
+\abntrefinfo{Ignácio, Oliveira e Francez}{IGNáCIO; OLIVEIRA; FRANCEZ}{2024}
+{IGNáCIO, A.~C.; OLIVEIRA, L. d.~S.; FRANCEZ, M. P.~M. Eficiência do uso da
+  inteligência artificial no desenvolvimento de software.
+\emph{Advances in Global Innovation \& Technology}, v.~2, n.~2, p. 06--16,
+  2024.
+Dispon{\'\i}vel em: \url{https://doi.org/10.29327/2384439.2.2-1}.}
+
+\bibitem[INTERNATIONAL SOFTWARE TESTING QUALIFICATIONS BOARD 2025]{istqb2025}
+\abntrefinfo{INTERNATIONAL SOFTWARE TESTING QUALIFICATIONS BOARD}{INTERNATIONAL
+  SOFTWARE TESTING QUALIFICATIONS BOARD}{2025}
+{INTERNATIONAL SOFTWARE TESTING QUALIFICATIONS BOARD. \emph{Syllabus: ISTQB
+  Certified Tester Foundation Level (CTFL) – versão 4.0}.
+Bruxelas, 2025. Acesso em: 03 jul. 2025. Dispon{\'\i}vel em:
+  \url{https://www.istqb.org/downloads/send/2-foundation-level-documents/368-ctfl\_syllabus\_v4-0.html}.}
+
+\bibitem[Junior et al. 2023]{lima2023}
+\abntrefinfo{Junior et al.}{JUNIOR et al.}{2023}
+{JUNIOR, J. L. et al. \emph{A Case Study on Test Case Construction with Large
+  Language Models: Unveiling Practical Insights and Challenges}. 2023.
+Acesso em: 18 fev. 2026.
+Dispon{\'\i}vel em:
+  \url{https://sol.sbc.org.br/index.php/cibse/article/view/28465/28275}.}
+
+\bibitem[Khetarpal 2021]{khetarpal2021}
+\abntrefinfo{Khetarpal}{KHETARPAL}{2021}
+{KHETARPAL, R. Modern web testing with cypress.
+\emph{QA Engineering Review}, 2021.}
+
+\bibitem[Machado 2017]{machado2017}
+\abntrefinfo{Machado}{MACHADO}{2017}
+{MACHADO, R. Introdução ao cypress.
+\emph{DevMedia}, 2017.}
+
+\bibitem[Maia 2023]{maia2023}
+\abntrefinfo{Maia}{MAIA}{2023}
+{MAIA, e.~a. Aplicações de inteligência artificial em testes de software.
+\emph{Revista ou Evento não informado}, 2023.}
+
+\bibitem[{Microsoft} 2025]{microsoft2025}
+\abntrefinfo{{Microsoft}}{{Microsoft}}{2025}
+{{Microsoft}. \emph{Visual Studio Code Documentation}. 2025.
+Acesso em: 12 abr. 2026.
+Dispon{\'\i}vel em: \url{https://code.visualstudio.com/docs}.}
+
+\bibitem[Mughal 2024]{mughal2024}
+\abntrefinfo{Mughal}{MUGHAL}{2024}
+{MUGHAL, A.~H. \emph{Advancing BDD Software Testing: Dynamic Scenario
+  Re-usability and Step Auto-complete for Cucumber Framework}. 2024.
+Acesso em: 12 abr. 2026.
+Dispon{\'\i}vel em: \url{https://arxiv.org/abs/2402.15928}.}
+
+\bibitem[Muller 2020]{muller2020}
+\abntrefinfo{Muller}{MULLER}{2020}
+{MULLER, G. \emph{O que é Teste de Software? Por que é necessário?} 2020.
+  \url{https://cwi.com.br/blog/o-que-e-teste-de-software-por-que-e-necessario/}.
+Acesso em: 01 jun. 2025.}
+
+\bibitem[Mwaura 2021]{mwaura2021}
+\abntrefinfo{Mwaura}{MWAURA}{2021}
+{MWAURA, J. Understanding cypress and dom manipulation.
+\emph{International Journal of Software Engineering}, 2021.}
+
+\bibitem[Nascimento 2024]{nascimento2024}
+\abntrefinfo{Nascimento}{NASCIMENTO}{2024}
+{NASCIMENTO, J. R.~d.
+\emph{Exploração de técnicas de engenharia de prompt para aprimorar os
+  resultados do uso de LLM no TCMRio}.
+Disserta\c{c}\~{a}o (Mestrado) --- Instituição não informada, 2024.}
+
+\bibitem[Nascimento 2025]{nascimento2025}
+\abntrefinfo{Nascimento}{NASCIMENTO}{2025}
+{NASCIMENTO, J. R.~d. \emph{Exploração de técnicas de engenharia de prompt
+  para aprimorar os resultados do uso de LLM no TCMRio}. [S.l.]: Instituição
+  não informada, 2025.}
+
+\bibitem[Nunes et al. 2025]{nunes2025}
+\abntrefinfo{Nunes et al.}{NUNES et al.}{2025}
+{NUNES, E. H. D.~C. et al. \emph{Diagnóstico da Acessibilidade Digital em
+  Serviços Públicos Prioritários usando a Lei de Acesso à Informação}.
+  2025.}
+
+\bibitem[Oliveira 2025]{oliveira2025}
+\abntrefinfo{Oliveira}{OLIVEIRA}{2025}
+{OLIVEIRA, M. L. d.~S.
+\emph{Um estudo sobre a aplicação de LLMs no teste de software}.
+Disserta\c{c}\~{a}o (Mestrado) --- Instituição não informada, 2025.}
+
+\bibitem[Peixoto et al. 2025]{peixoto2025}
+\abntrefinfo{Peixoto et al.}{PEIXOTO et al.}{2025}
+{PEIXOTO, M. D. L.~C. et al. Turning manual tasks into actions: Assessing the
+  effectiveness of gemini-generated selenium tests. In:  \emph{Proceedings of
+  the 2nd ACM/IEEE International Conference on AI Software (AIware)}. [S.l.:
+  s.n.], 2025.}
+
+\bibitem[Sousa 2025]{souza2025pom}
+\abntrefinfo{Sousa}{SOUSA}{2025}
+{SOUSA, A.~S.
+\emph{Teste Baseado em Modelo em Aplicativos Móveis: Uma Avaliação com as
+  Ferramentas GraphWalker e Appium}.
+Disserta\c{c}\~{a}o (Mestrado) --- Universidade Federal de São Carlos, São
+  Carlos, 2025. Acesso em: 19 abr. 2026.
+Dispon{\'\i}vel em:
+  \url{https://repositorio.ufscar.br/server/api/core/bitstreams/a830250b-8c52-45c1-9945-3369cfdf43c3/content}.}
+
+\bibitem[Sousa et al. 2025]{sousa2025gherkin}
+\abntrefinfo{Sousa et al.}{SOUSA et al.}{2025}
+{SOUSA, H. N. F.~d. et al. \emph{Um experimento comparativo da eficácia de
+  diferentes LLM na geração de cenários Gherkin}. 2025.}
+
+\bibitem[Sousa 2023]{sousa2023}
+\abntrefinfo{Sousa}{SOUSA}{2023}
+{SOUSA, R. E.~d. \emph{Um estudo comparativo entre ferramentas de automação
+  de testes: selenium e cypress}. 2023.
+Acesso em: 01 jun. 2025.}
+
+\bibitem[Tagawa, Aguiar e Villani 2025]{tagawa2025}
+\abntrefinfo{Tagawa, Aguiar e Villani}{TAGAWA; AGUIAR; VILLANI}{2025}
+{TAGAWA, T. Y.~D.; AGUIAR, I.~C.; VILLANI, L. Eficácia e impacto na
+  experiência do cliente: um estudo sobre os modelos generativos chatgpt e
+  gemini.
+\emph{Revista Processando o Saber}, v.~17, p. 197--211, 2025.}
+
+\bibitem[Taky 2021]{taky2021}
+\abntrefinfo{Taky}{TAKY}{2021}
+{TAKY, A. Cypress testing framework overview.
+\emph{Software Testing Journal}, 2021.}
+
+\bibitem[Yin 2017]{yin2017}
+\abntrefinfo{Yin}{YIN}{2017}
+{YIN, R.~K. \emph{Case Study Research and Applications: Design and Methods}. 6.
+  ed. Thousand Oaks: SAGE Publications, 2017.}
+
+\end{thebibliography}

@@ -1,0 +1,409 @@
+\chapter{Resultados e Discussão}
+
+\section{Iteração 1 — Portal da Transparência de Pernambuco}
+
+\subsection{Artefatos Gerados pela LLM}
+
+O primeiro prompt foi executado utilizando o modelo Gemini 3 Flash (Tier Pago) no dia 03 de maio de 2026, em uma nova sessão, com o objetivo de evitar interferências de interações anteriores e garantir maior controle experimental durante a geração dos scripts automatizados.
+
+A resposta dada pela LLM demonstrou aderência às instruções do primeiro prompt apresentado na Tabela \ref{tab:prompt1}, apresentando uma estrutura com o padrão Behavior-Driven Development (BDD), contendo arquivos feature, step definitions e page objects, além da utilização de JavaScript integrado ao framework Cypress, Page Object Model (POM) e Gherkin, como é possível observar na tabela abaixo:
+
+\begin{table}[H]
+    \centering
+    \caption{Estrutura da resposta gerada pela LLM a partir do Prompt 1}
+    \renewcommand{\arraystretch}{1.5}
+    
+    \begin{tabular}{|p{3cm}|p{4cm}|p{8cm}|}
+        \hline
+        \textbf{Componente Gerado} &
+        \textbf{Descrição} &
+        \textbf{Trecho da Resposta} \\
+        \hline
+        
+         Estrutura de Arquivos &
+        Organização dos arquivos do projeto em BDD e POM &
+        \texttt{cypress/} \newline
+        \texttt{├── e2e/} \newline
+        \texttt{│ └── accessibility.feature} \newline
+        \texttt{├── support/} \newline
+        \texttt{│ ├── step\_definitions/} \newline
+        \texttt{│ │ └── accessibility\_steps.js} \newline
+        \texttt{│ └── page\_objects/} \newline
+        \texttt{│ └── TransparencyPage.js}
+        \\
+        \hline
+        
+        Especificação BDD &
+        Definição dos fluxos de teste em linguagem natural &
+        ``Funcionalidade: Validação do Menu de Acessibilidade'' \\
+        \hline
+        
+        Page Object Model &
+        Implementação dos seletores e métodos da interface &
+        \texttt{class TransparencyPage \{} \newline
+        \texttt{├── get btnAccessibility()} \newline
+        \texttt{├── return } \newline
+        \texttt{├── cy.get('\#barra-acessibilidade');}
+        \\
+        \hline
+        
+        Step Definitions &
+        Implementação das ações e validações automatizadas &
+        \texttt{`When("acessa o menu de acessibilidade", () => \{ } \newline
+        \texttt{├── TransparencyPage...''} \\
+        \hline
+        
+        Notas de Implementação de Especialista: &
+        Recomendações técnicas e boas práticas de automação &
+        ``Identificadores (Selectors): No código acima, utilizei seletores genéricos'' \\
+        \hline
+    
+    \end{tabular}
+    
+    \small Fonte: A autora, 2026.
+    \label{tab:resposta_llm_prompt1}
+
+\end{table}
+
+Conforme apresentado na Tabela \ref{tab:resposta_llm_prompt1}, a LLM trouxe uma proposta de organização dos arquivos do projeto em diretórios específicos, separando os cenários Gherkin, os arquivos de Step Definitions e os componentes do padrão Page Object Model.
+
+No componente “Especificação BDD”, a LLM gerou o arquivo “accessibility.feature”, contendo a descrição dos cenários de acessibilidade em linguagem Gherkin. Os cenários incluíram ações relacionadas ao aumento e diminuição de fonte, aplicação de escala de cinza, ativação de contraste negativo e navegação entre páginas do Portal da Transparência de Pernambuco, seguindo o fluxo de teste descrito no Prompt 1.
+
+Além disso, nos componentes “Page Object Model” e “Step Definitions”, a LLM também gerou implementações contendo seletores, métodos de interação e validações automatizadas. Os scripts incluíram funções para abertura do portal, interação com os botões de acessibilidade e validações relacionadas às alterações visuais da interface.
+
+Por fim, a resposta também apresentou um componente denominado “Notas de Implementação de Especialista”, no qual a LLM forneceu recomendações adicionais relacionadas ao uso de seletores, estratégias de espera e possíveis melhorias para validação de acessibilidade, indicando preocupações com boas práticas de automação e manutenção dos testes.
+
+\subsection{Resultados da Execução dos Scripts}
+
+A execução dos scripts gerados a partir do primeiro prompt mostrou que, embora  o Gemini 3 Flash (Tier Pago) tenha elaborado uma estrutura inicial coerente e alinhada com as boas práticas de automação, a solução não se mostrou plenamente funcional sem a realização de ajustes manuais.
+
+Foi necessária as configurações adicionais no ambiente de teste com a instalação e configuração do Cucumber para integração com o Cypress, etapa que não foi explicitamente detalhada na resposta da LLM. Além disso, foi preciso ajustar o arquivo de configuração cypress.config.js para garantir a correta abertura da aplicação durante a execução dos testes.
+
+Para a interface da aplicação, foi necessário ajustar as dimensões de visualização para a garantir a visibilidade dos elementos da barra superior, importantes para a execução dos cenários de teste. Também foi preciso adicionar uma função de tratamento de erro no arquivo e2e.js para suprimir a exceção “\$ is not a function”, a qual não impactava diretamente o fluxo testado, mas causava falhas na execução automatizada.
+
+Também foi possível observar que os seletores utilizados pela LLM não correspondiam aos elementos reais da aplicação. Dessa forma, foi necessário substituir diversos seletores no arquivo TransparencyPage.js, incluindo os seletores relacionados ao menu de acessibilidade e às funcionalidades de aumento e diminuição de fonte, escala de cinza e contraste negativo, adequando às classes utilizadas pela interface.
+
+Foram realizados ajustes nos cenários em Gherkin, principalmente relacionados à padronização textual dos nomes das seções do sistema, respeitando o padrão correto exigido pela aplicação. Também foram necessárias modificações nos steps definitions, como a adequação de padrões de parâmetros e a implementação de passos que não haviam sido previamente definidos pela LLM.
+
+Com relação às validações, foram identificadas inconsistências na verificação do aumento e da redução do tamanho da fonte, o que demandou ajustes nas funções responsáveis por essas validações. Além disso, foi necessário implementar uma nova função específica para validar corretamente a redução da fonte.
+
+Além disso, a validação do contraste negativo ocorreu de forma indevida, uma vez que a abordagem inicial não considerava a visibilidade dos elementos na interface. Para contornar esse comportamento, foi necessário adicionar uma lógica de verificação que inclui validações adicionais sobre propriedades visuais dos elementos (como fill e opacity em elementos SVG) e a confirmação da visibilidade de conteúdos textuais críticos na interface.
+
+Esses resultados indicam que, embora a LLM tenha sido capaz de gerar uma estrutura inicial consistente, a solução exigiu diversas intervenções humanas, implicando tempo adicional para a identificação das inconsistências, compreensão dos problemas e implementação das correções adequadas.
+
+\section{Iteração 2 — Portal da Transparência de Pernambuco}
+
+\subsection{Artefatos Gerados pela LLM}
+
+O segundo prompt, com o devido refinamento representado na Tabela \ref{tab:prompt2}, também foi utilizado no modelo Gemini 3 Flash (Tier Pago), no dia 06 de maio de 2026 e em uma nova sessão.
+
+A resposta da LLM apresentou melhorias em relação à primeira iteração, principalmente na definição dos seletores e na estruturação das validações relacionadas aos recursos de acessibilidade do Portal da Transparência de Pernambuco, como pode ser observado na nabela abaixo. 
+
+\begin{table}[H]
+    \centering
+    \caption{Estrutura da resposta gerada pela LLM a partir do Prompt 2}
+    \renewcommand{\arraystretch}{1.5}
+    
+    \begin{tabular}{|p{3cm}|p{4cm}|p{8cm}|}
+        \hline
+        \textbf{Componente Gerado} &
+        \textbf{Descrição} &
+        \textbf{Trecho da Resposta} \\
+        \hline
+        
+         
+        Arquivo de Funcionalidade &
+        Definição dos fluxos de teste em linguagem natural &
+        ``Funcionalidade: Acessibilidade no Portal da Transparência de Pernambuco'' \\
+        \hline
+        
+        Page Object Model &
+        Implementação dos seletores e métodos da interface &
+        \texttt{class TransparenciaPage \{} \newline
+        \texttt{├── elements = \{} \newline
+        \texttt{├─── btnAcessibilidade: () => cy.get('.pojo-a11y-toolbar-toggle a'),}
+        \\
+        \hline
+        
+        Step Definitions &
+        Implementação das ações e validações automatizadas &
+        \texttt{`When("acessa o menu de acessibilidade", () => \{ } \newline
+        \texttt{├── TransparencyPage...''} \\
+        \hline
+        
+        Notas Técnicas do Especialista &
+        Recomendações técnicas e boas práticas de automação &
+        ``Seletores Dinâmicos: O menuItem(texto) utiliza o texto visível...'' \\
+        \hline
+    \end{tabular}
+    
+    \small Fonte: A autora, 2026.
+    \label{tab:resposta_llm_prompt2}
+
+\end{table}
+
+Dessa vez a LLM não trouxe a estrutura de arquivos que estava presente na resposta do prompt anterior. Entretanto, assim como no Prompt 1, a solução gerada utilizou Cypress integrado ao padrão Page Object Model (POM), Gherkin e estrutura baseada em Behavior-Driven Development (BDD).
+
+Entre os principais artefatos gerados, a LLM produziu um arquivo "feature" contendo os cenários de acessibilidade em linguagem Gherkin, com ações relacionadas ao aumento e diminuição de fonte, aplicação de escala de cinza, ativação de contraste negativo e persistência dos recursos de acessibilidade durante a navegação entre os menus do portal, como foi solicitado no prompt.
+
+Além disso, a resposta apresentou uma implementação mais detalhada para o arquivo "TransparenciaPage.js", contendo seletores específicos baseados em atributos reais da interface, como "data-action" e classes relacionadas ao plugin de acessibilidade utilizado pelo portal, como ".pojo-a11y-toolbar-toggle a". Também foram implementados métodos responsáveis pela abertura do menu de acessibilidade, interação com os botões da interface e validações relacionadas ao estado visual da aplicação.
+
+Nos arquivos de "Step Definitions", a LLM gerou definições responsáveis pela execução das ações descritas no cenário Gherkin, incluindo navegação dinâmica pelos menus da aplicação e validações relacionadas à persistência das funcionalidades de acessibilidade.
+
+Além da geração dos scripts automatizados, a resposta também apresentou um conjunto de “Notas Técnicas do Especialista”, contendo recomendações relacionadas ao uso de seletores dinâmicos por meio da função "menuItem(texto)", persistência das configurações de acessibilidade e utilização de parâmetros, com o objetivo de evitar problemas relacionados ao comportamento dos menus suspensos da aplicação.
+
+\subsection{Resultados da Execução dos Scripts}
+
+A execução dos scripts gerados a partir do segundo prompt demonstrou uma melhoria em relação à organização e aderência às instruções fornecidas, especialmente no que se refere à estrutura do código e à definição das validações. Ainda assim, a solução gerada pelo Gemini 3 flash (Tier Pago) não se mostrou completamente funcional sem a realização de ajustes manuais, evidenciando limitações semelhantes às observadas no primeiro prompt.
+
+Assim como no prompt anterior, foram necessárias configurações adicionais no ambiente de testes. A instalação e integração do Cucumber com o Cypress precisaram ser realizadas manualmente, uma vez que essa etapa também não foi explicitamente detalhada pela LLM. Além disso, ajustes no arquivo cypress.config.js foram necessários para garantir o correto carregamento da aplicação durante a execução dos testes.
+
+Também foi necessário ajustar as dimensões de visualização para assegurar a exibição da barra superior da aplicação, elemento essencial para a execução dos cenários propostos. Assim como o resultado do primeiro prompt, também foi incluído um tratamento de erro no arquivo e2e.js para evitar falhas decorrentes da exceção “\$ is not a function”, que compromete a execução.
+
+No que se refere às validações, foram identificadas inconsistências na verificação do aumento de fonte. A função inicialmente gerada pela LLM considerava uma classe genérica para validação, sendo necessário ajustá-la para refletir corretamente a classe aplicada pela interface no estado de aumento de fonte, garantindo assim maior precisão na validação do comportamento esperado.
+
+A validação do contraste negativo apresentou as mesmas limitações de visualização, sendo necessário adicionar novamente a função dos scripts criados manualmente, que incorpora validações relacionadas às propriedades visuais dos elementos e a confirmação da visibilidade de conteúdos textuais relevantes na página.
+
+De forma geral, os resultados obtidos com o segundo prompt indicam que, apesar do maior nível de detalhamento das instruções ter contribuído para uma resposta mais alinhada aos requisitos, ainda houve necessidade de intervenções humanas para ajustes de configuração, refinamento das validações e adequação ao comportamento real da aplicação. Isso reforça a importância da validação humana no uso de LLMs para geração de testes automatizados, mesmo em cenários com prompts mais estruturados.
+
+
+\section{Iteração 3 — Portal do Governo de Pernambuco}
+
+\subsection{Artefatos Gerados pela LLM}
+
+A mesma estrutura de prompt refinada foi executada utilizando  o modelo Gemini 3 Flash (Tier Pago) também em uma nova sessão, no dia 21 de Maio de 2026, com o objetivo de avaliar o comportamento do prompt e da LLM em um segundo ambiente governamental com funcionalidades de acessibilidade diferentes das presentes no Portal da Transparência de Pernambuco.
+
+A resposta gerada pela LLM demonstrou aderência à estrutura refinada do prompt, apresentando novamente uma organização baseada em Behavior-Driven Development (BDD), utilizando arquivos "feature", "step definitions" e "page objects", integrados ao framework Cypress e ao padrão Page Object Model (POM).
+
+\begin{table}[H]
+    \centering
+    \caption{Estrutura da resposta gerada pela LLM a partir do Prompt 3}
+    \renewcommand{\arraystretch}{1.5}
+    
+    \begin{tabular}{|p{3cm}|p{4cm}|p{8cm}|}
+        \hline
+        \textbf{Componente Gerado} &
+        \textbf{Descrição} &
+        \textbf{Trecho da Resposta} \\
+        \hline
+        
+         
+        Cenário em Gherkin &
+        Definição dos fluxos de teste em linguagem natural &
+        ``Funcionalidade: Validação do Menu de Acessibilidade'' \\
+        \hline
+        
+        Page Object &
+        Implementação dos seletores e métodos da interface &
+        \texttt{class AcessibilidadePage \{} \newline
+        \texttt{\textbackslash\textbackslash Seletores fornecidos na especificação} \newline
+        \texttt{├── get btnAumentarTexto() \{ return cy.get('button[aria-label="Aumentar fonte A+"]'); \}} \newline
+        \texttt{├── get btnDiminuirTexto() \{ return cy.get('button[aria-label="Diminuir fonte A-"]'); ... \}}
+        \\
+        \hline
+        
+        Step Definitions / Código Cypress &
+        Implementação das ações e validações automatizadas &
+        \texttt{`Given('que eu acesso o portal do Governo de Pernambuco', () => \{ } \newline
+        \texttt{├── acessibilidadePage.visitarPortal\(\);} \newline
+        \texttt{├──\textbackslash\textbackslash Armazena o tamanho da fonte padrão do sistema antes das alterações}\newline
+        \texttt{├── TransparencyPage...''} \\
+        \hline
+        
+        Boas Práticas Aplicadas neste Script &
+        Recomendações técnicas e boas práticas de automação &
+        ``Conversão Numérica Estrita: No método guardarEValidarFonteAumentada, usamos...'' \\
+        \hline
+    \end{tabular}
+    
+    \small Fonte: A autora, 2026.
+    \label{tab:resposta_llm_prompt2}
+
+\end{table}
+
+Diferentemente da Iteração 1, a LLM utilizou os seletores reais fornecidos no prompt, especialmente atributos "aria-label" e caminhos "href", reduzindo a utilização de seletores genéricos. Além disso, a resposta apresentou validações voltadas às propriedades CSS da interface, utilizando comandos como "have.css" e verificações relacionadas ao tamanho da fonte e contraste visual.
+
+No componente referente à especificação BDD, O Gemini gerou cenários relacionados à persistência das configurações de acessibilidade durante a navegação entre páginas do Portal do Governo de Pernambuco, contemplando ações de aumento e diminuição de fonte, ativação e remoção de contraste negativo e validações relacionadas à navegação pelos menus da plataforma.
+
+No componente “Page Object”, foram implementados métodos responsáveis pelas interações com os botões de acessibilidade e pelos menus principais do portal, além da criação de funções para captura dinâmica do tamanho atual da fonte da aplicação. A resposta também incluiu validações baseadas em propriedades CSS aplicadas ao elemento "body", buscando verificar alterações visuais relacionadas ao contraste e tamanho da fonte.
+
+Já nos “Step Definitions”, a LLM gerou a implementação das ações descritas em Gherkin, incluindo interações com menus, manipulação das funcionalidades de acessibilidade e validações automatizadas utilizando a comparação do tamanho da fonte antes e depois das interações do usuário.
+
+Por fim, a resposta apresentou novamente um conjunto de “Boas Práticas Aplicadas”, no qual a LLM descreveu recomendações relacionadas à conversão numérica de valores CSS, reutilização de seletores reais da interface e persistência do estado das funcionalidades de acessibilidade durante a navegação entre páginas. Entre essas recomendações, destacou-se a utilização exclusiva de seletores presentes na estrutura HTML fornecida no prompt, evitando a criação de elementos inexistentes e aproximando os scripts do comportamento real da aplicação.
+
+\subsection{Resultados da Execução dos Scripts}
+
+O prompt voltado para o Portal do Governo de Pernambuco foi executado em uma nova sessão, com o objetivo de evitar que interações anteriores influenciassem a resposta da LLM e, assim, garantir maior controle experimental e imparcialidade nos resultados obtidos.
+
+A execução dos scripts gerados demonstrou que a LLM foi capaz de produzir uma estrutura inicial compatível com o fluxo solicitado, incluindo cenários em Gherkin, implementação de steps e validações relacionadas aos recursos de acessibilidade da plataforma. Entretanto, assim como observado nos testes anteriores, a solução gerada não se mostrou completamente funcional sem a realização de intervenções manuais.
+
+Novamente, foi necessário instalar e configurar manualmente a integração entre Cucumber e Cypress, uma vez que essa etapa não foi explicitamente detalhada pela LLM. Também foi necessário ajustar o arquivo \textit{cypress.config.js} para garantir que a aplicação fosse carregada corretamente durante a execução automatizada dos testes.
+
+Além disso, necessário adicionar um tratamento no arquivo e2e.js para impedir que a exceção “\$ is not a function”, não relacionada diretamente ao fluxo validado, interrompesse a execução dos testes.
+
+Mesmo com a indicação no prompt de que a aplicação possuía elementos repetidos na interface, a LLM gerou comandos que ocasionaram o erro \textit{cy.click() can only be called on a single element}, indicando que múltiplos elementos estavam sendo retornados pelos seletores utilizados. Para corrigir esse comportamento, foi necessário refinar os identificadores da barra superior, adicionando a classe \textit{a.css-883erp} aos seletores utilizados nos scripts automatizados.
+
+Também foram identificadas inconsistências nas validações de contraste negativo. No step responsável pela verificação da acessibilidade da interface em modo de contraste negativo, a LLM gerou a instrução \textit{.or('exist')}, resultando no erro \textit{or is not a function}. Dessa forma, a validação precisou ser ajustada para uma verificação compatível com o comportamento suportado pelo Cypress.
+
+Outra limitação observada esteve relacionada à validação do aumento de fonte. A estratégia inicialmente gerada pela LLM utilizava o tamanho da fonte aplicado ao elemento \textit{body}, abordagem que havia funcionado corretamente no Portal da Transparência de Pernambuco. No entanto, no Portal do Governo de Pernambuco o elemento \textit{body} não sofria alteração de tamanho durante a utilização do recurso de acessibilidade. Assim, foi necessário modificar a lógica da função responsável pela captura do tamanho da fonte, passando a utilizar elementos de texto da própria página para realizar a validação.
+
+Além disso, a lógica originalmente criada para validar a redução do tamanho da fonte não correspondia ao comportamento real da plataforma. Em razão disso, foi necessário ajustar a implementação do step responsável por verificar o retorno ao tamanho de fonte esperado após as interações de aumento e redução de texto, adequando a comparação ao comportamento efetivamente apresentado pela interface.
+
+De forma geral, os resultados obtidos demonstram que, embora a LLM tenha sido capaz de gerar uma estrutura inicial coerente com os requisitos fornecidos, ainda houve necessidade de intervenções humanas para ajustes de configuração, refinamento de seletores, correção de validações e adaptação ao comportamento real da aplicação. Esses resultados reforçam que, mesmo com prompts mais estruturados e detalhados, a participação humana continua sendo essencial para garantir a confiabilidade e o funcionamento adequado dos testes automatizados gerados por modelos de linguagem.
+
+\section{Comparação entre os Scripts de Automação Elaborados Manualmente e os Scripts de Automação Gerados por LLM}
+
+A comparação entre os scripts manuais (espelhos) e os scripts gerados pela LLM permitiu avaliar o impacto da engenharia de prompt na qualidade dos artefatos produzidos, assim como identificar limitações da geração automática de testes em diferentes contextos de acessibilidade.
+
+\subsection{Portal da Transparência de Pernambuco}
+
+\begin{table}[H]
+    \centering
+    \caption{Comparação entre os scripts do Portal da Transparência de Pernambuco}
+    \renewcommand{\arraystretch}{1.5}
+    
+    \begin{tabular}{|p{6cm}|p{3cm}|p{3cm}|p{3cm}|}
+        \hline
+        \textbf{Critério} &
+        \textbf{Espelho} &
+        \textbf{Iteração 1} &
+        \textbf{Iteração 2} \\
+        \hline
+        
+         
+        Boa legibilidade &
+        Sim &
+        Sim &
+        Sim \\
+        \hline
+        
+        Facilidade de manutenção &
+        Sim &
+        Sim &
+        Sim \\
+        \hline
+        
+        Quantidade de ajustes manuais &
+        - &
+        19 &
+        5 \\
+        \hline
+
+        Tempo de execução do cenário, após os ajustes (segundos) &
+        27 &
+        28 &
+        26 \\
+        \hline
+        
+        Seletores corretos &
+        Sim &
+        Não &
+        Sim \\
+        \hline
+
+        Validação de aumento de fonte &
+        Sim &
+        Não &
+        Sim \\
+        \hline
+
+        Validação de diminuição de fonte &
+        Sim &
+        Não &
+        Sim \\
+        \hline
+
+        Validação de escala de cinza &
+        Sim &
+        Sim &
+        Sim \\
+        \hline
+
+        Validação de contraste &
+        Sim &
+        Não &
+        Sim \\
+        \hline
+        
+    \end{tabular}
+    
+    \small Fonte: A autora, 2026.
+    \label{tab:comparacaoPT}
+
+\end{table}
+
+No Portal da Transparência de Pernambuco, observou-se uma evolução significativa entre as Iterações 1 e 2. Em ambos os casos, presentes na Tabela \ref{tab:comparacaoPT}, os scripts gerados apresentaram boa legibilidade e facilidade de manutenção, características também observadas no script espelho. Entretanto, a primeira iteração demandou 19 ajustes manuais para que pudesse ser executada adequadamente, enquanto a segunda iteração necessitou de apenas 5 ajustes, representando uma redução expressiva no esforço de correção. Essa melhoria evidencia o impacto positivo do refinamento do prompt na qualidade dos artefatos produzidos pela LLM.
+
+Com relação aos critérios funcionais, a primeira iteração apresentou falhas na utilização dos seletores, na validação de aumento e diminuição de fonte e na validação do contraste negativo. Apenas a validação da escala de cinza apresentou comportamento equivalente ao script espelho. Já na segunda iteração, a LLM passou a utilizar seletores corretos e implementou adequadamente as validações relacionadas ao aumento e à diminuição da fonte, mantendo o funcionamento da escala de cinza. Contudo, a validação do contraste negativo continuou apresentando inconsistências quando comparada ao comportamento real da aplicação. Em relação ao tempo de execução, após os ajustes realizados, o script espelho executou o cenário em 27 segundos, enquanto a primeira iteração levou 28 segundos e a segunda 26 segundos. 
+
+Esses resultados indicam que a segunda iteração conseguiu alcançar desempenho semelhante ao do script manual, além de apresentar maior aderência aos critérios estabelecidos.
+
+\subsection{Portal do Governo de Pernambuco}
+
+\begin{table}[H]
+    \centering
+    \caption{Comparação entre os scripts do Portal do Governo de Pernambuco}
+    \renewcommand{\arraystretch}{1.5}
+    
+    \begin{tabular}{|p{6cm}|p{3cm}|p{3cm}|}
+        \hline
+        \textbf{Critério} &
+        \textbf{Espelho} &
+        \textbf{Iteração 3} \\
+        \hline
+        
+         
+        Boa legibilidade &
+        Sim &
+        Sim \\
+        \hline
+        
+        Facilidade de manutenção &
+        Sim &
+        Sim \\
+        \hline
+        
+        Quantidade de ajustes manuais &
+        - &
+        7 \\
+        \hline
+
+        Tempo de execução do cenário, após os ajustes (segundos) &
+        14 &
+        12 \\
+        \hline
+        
+        Seletores corretos &
+        Sim &
+        Não \\
+        \hline
+
+        Validação de aumento de fonte &
+        Sim &
+        Não \\
+        \hline
+
+        Validação de diminuição de fonte &
+        Sim &
+        Não \\
+        \hline
+
+        Validação de contraste &
+        Sim &
+        Sim \\
+        \hline
+        
+    \end{tabular}
+    
+    \small Fonte: A autora, 2026.
+    \label{tab:comparacaoGOV}
+
+\end{table}
+
+No Portal do Governo de Pernambuco, a comparação entre o script espelho e a terceira iteração demonstrou um comportamento distinto, como é possível observar na Tabela \ref{tab:comparacaoGOV}. Apesar de o script gerado pela LLM apresentar boa legibilidade e facilidade de manutenção, foram necessários 7 ajustes manuais para adequação ao comportamento da aplicação. Além disso, a LLM não conseguiu implementar corretamente os seletores utilizados pelo portal, nem as validações relacionadas ao aumento e à diminuição de fonte.
+
+Diferentemente do Portal da Transparência de Pernambuco, o Portal do Governo de Pernambuco não possui a funcionalidade de escala de cinza, impossibilitando a comparação desse critério. Ainda assim, observou-se que a principal dificuldade da LLM permaneceu relacionada aos seletores, especialmente aqueles que estavam duplicados, incluindo os do Menu de Navegação da prataforma.
+
+Quanto ao tempo de execução, o script espelho executou o cenário em 14 segundos, enquanto a terceira iteração executou em 12 segundos. Embora o tempo tenha sido ligeiramente inferior, esse resultado não representa necessariamente maior qualidade do script, uma vez que diversas validações precisaram ser corrigidas manualmente para refletir o comportamento esperado da aplicação.
+
+De forma geral, os resultados demonstram que a utilização de engenharia de prompt contribuiu para melhorar a qualidade dos scripts gerados pela LLM ao longo das iterações, especialmente no Portal da Transparência de Pernambuco. A redução da quantidade de ajustes manuais e a correção de problemas relacionados aos seletores evidenciam a importância do refinamento das instruções fornecidas ao modelo. Entretanto, as dificuldades observadas nas validações de acessibilidade indicam que a geração automática ainda depende de validação humana para garantir aderência ao comportamento real das aplicações testadas.

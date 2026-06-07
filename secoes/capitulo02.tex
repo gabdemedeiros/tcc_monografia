@@ -1,0 +1,233 @@
+\chapter{Referêncial Teórico}
+
+\section{Fundamentos de Teste de Software}
+
+Os testes de software desempenham um papel essencial para assegurar que os sistemas atendam tanto às especificações técnicas quanto às necessidades dos usuários e demais partes interessadas. Segundo o Certified Tester Foundation Level Syllabus \cite{istqb2025}, testar software vai além da simples execução de programas para encontrar falhas: envolve um conjunto estruturado de atividades que devem estar alinhadas ao ciclo de vida de desenvolvimento (SDLC).
+
+Nesse processo, destacam-se conceitos fundamentais como os tipos de teste, o papel da garantia da qualidade, que visa prevenir defeitos e melhorar processos, e princípios de teste que orientam as melhores práticas na área. Juntos, esses elementos ajudam a reduzir riscos, aumentar a confiabilidade e promover a entrega de produtos mais robustos e aderentes às expectativas do mercado.
+
+\subsection{Papel da garantia de qualidade}
+
+Ainda de acordo com o ISTQB® Certified Tester Foundation Level Syllabus 4.0 \cite{istqb2025}, o ciclo de vida de desenvolvimento de software (SDLC) corresponde a uma visão de alto nível que organiza e relaciona, de forma lógica e cronológica, as fases do processo de desenvolvimento. Entre os modelos mais conhecidos estão os sequenciais, como o cascata e o modelo em V; os iterativos, como o espiral e a prototipagem; e os incrementais, como o Processo Unificado. Além disso, metodologias ágeis como Scrum, Kanban, TDD (Test-Driven Development) e BDD (Behavior-Driven Development) detalham práticas que fortalecem a integração entre desenvolvimento e testes ao longo do ciclo.
+
+No contexto do controle e da garantia da qualidade, os testes de software desempenham papel essencial ao permitir a identificação de defeitos durante o SDLC, contribuindo diretamente para a redução de falhas na produção e para a tomada de decisão sobre a evolução do projeto. Além disso, os testes representam uma forma de trazer a perspectiva do usuário ao desenvolvimento, especialmente quando a participação direta de usuários finais é inviável.
+
+É importante diferenciar garantia da qualidade (QA) e controle da qualidade (QC). O QA é uma abordagem preventiva, orientada ao processo, que busca assegurar que procedimentos adequados sejam seguidos para que o produto final atenda ao nível de qualidade esperado. Já o QC é uma abordagem corretiva e orientada ao produto, que utiliza técnicas como testes, simulações e prototipagem para detectar defeitos e corrigi-los antes da entrega. Os testes, nesse cenário, são considerados uma das principais ferramentas de QC.
+
+Outro ponto essencial destacado pelo ISTQB \cite{istqb2025} é o entendimento sobre erros, defeitos e falhas: erros humanos podem introduzir defeitos nos artefatos de software, que, se não identificados, podem causar falhas quando o sistema for executado. Além disso, causas externas, como fatores ambientais, também podem provocar falhas mesmo em sistemas aparentemente corretos. Para reduzir a recorrência desses problemas, é recomendada a análise de causa-raiz, que busca compreender os motivos fundamentais que levaram ao erro ou defeito, favorecendo ações preventivas em ciclos futuros.
+
+Assim, a garantia da qualidade não atua apenas para prevenir defeitos técnicos, mas também como parte fundamental da gestão de riscos, da melhoria contínua dos processos e da entrega de valor aos usuários finais.
+
+\subsection{Princípios de teste}
+
+Segundo o ISTQB® Certified Tester Foundation Level Syllabus 4.0 \cite{istqb2025}, ao longo dos anos foram consolidados sete princípios fundamentais que orientam a prática de testes de software e ajudam profissionais a planejar e executar testes de forma mais eficiente.
+
+O primeiro princípio afirma que os testes demonstram a presença, e não a ausência de defeitos. Embora os testes reduzam a probabilidade de defeitos não detectados, é impossível garantir que um sistema esteja completamente livre de erros (BUXTON, 1970).
+
+O segundo princípio destaca que testes exaustivos são inviáveis, exceto em casos extremamente simples (MANNA, 1978). Em vez disso, recomenda-se priorizar casos de teste e aplicar técnicas baseadas em risco para concentrar os esforços onde são mais necessários.
+
+O terceiro princípio aponta que testes antecipados economizam tempo e recursos. Detectar e corrigir defeitos ainda nas fases iniciais do ciclo de vida reduz custos e evita a propagação de erros para etapas posteriores (BOEHM, 1981).
+
+O quarto princípio observa que os defeitos tendem a se concentrar em partes específicas do sistema, conhecido como fenômeno do agrupamento de defeitos ou Princípio de Pareto (ENDERS, 1975). Esse conhecimento é útil para definir prioridades de testes.
+
+O quinto princípio alerta que os testes perdem eficácia quando repetidos sem mudanças (BEIZER, 1990). Para continuar identificando novos problemas, pode ser necessário atualizar ou criar novos testes. Ainda assim, testes repetitivos podem ter valor em contextos como testes de regressão automatizados.
+
+O sexto princípio ressalta que os testes dependem do contexto: não existe uma abordagem única que sirva para todos os projetos. A natureza do sistema, os riscos envolvidos e o ambiente influenciam diretamente a estratégia de testes (KANER, 2011).
+
+Por fim, o sétimo princípio trata da falácia da ausência de defeitos: mesmo que todos os requisitos sejam testados e todos os defeitos identificados sejam corrigidos, isso não garante que o sistema atenderá às necessidades do usuário ou aos objetivos de negócio (BOEHM, 1981). Por isso, além da verificação técnica, a validação com foco nas expectativas dos usuários é indispensável.
+
+Esses princípios fornecem uma base conceitual sólida para apoiar a tomada de decisões na elaboração, execução e manutenção de testes de software ao longo de todo o ciclo de vida.
+
+\subsection{Classificação dos Testes de Software}
+
+De acordo com o ISTQB® Certified Tester Foundation Level Syllabus 4.0 \cite{istqb2025}, existem diversos tipos de testes que podem ser aplicados a projetos de software, cada um com objetivos específicos. Entre eles, destacam-se quatro tipos principais: testes funcionais, testes não funcionais, testes caixa-preta e testes caixa-branca.
+
+Os testes funcionais são direcionados para verificar o que o sistema deve fazer, avaliando as funções especificadas que um componente ou sistema precisa executar. Seu principal objetivo é confirmar a integridade, a correção e a adequação funcional da solução desenvolvida, avaliando o funcionamento do software com base na perspectiva do usuário final ou requisitos técnicos estabelecidos.
+
+Já o teste não funcional avalia como o sistema se comporta, ou seja, verifica atributos de qualidade que não estão ligados diretamente à funcionalidade. Segundo a classificação da norma ISO/IEC 25010, esses atributos incluem: eficiência de performance, compatibilidade, usabilidade, confiabilidade, segurança, capacidade de manutenção e portabilidade. Ainda conforme o \citeonline{istqb2025}, é recomendável que alguns testes não funcionais sejam planejados desde o início do ciclo de vida do projeto, pois a identificação tardia de falhas relacionadas a esses aspectos pode comprometer significativamente a entrega do produto. Além disso, testes não funcionais podem exigir ambientes específicos, como laboratórios de usabilidade.
+
+O teste caixa-preta baseia-se nas especificações externas ao sistema, ou seja, deriva casos de teste a partir da documentação funcional e requisitos, buscando verificar se o comportamento observado corresponde ao esperado. Já o teste caixa-branca tem como foco a estrutura interna do sistema, como código-fonte, fluxos de dados e arquitetura, e seu objetivo principal é garantir uma cobertura adequada dessas estruturas pelo conjunto de testes.
+
+É importante ressaltar que esses quatro tipos de teste podem ser aplicados em diferentes níveis do ciclo de vida do software (como testes de unidade, integração, sistema e aceitação), embora o foco de cada um possa variar conforme o estágio e os objetivos do projeto. A escolha entre técnicas e tipos de teste deve levar em conta as características do sistema em desenvolvimento e as restrições do projeto.
+
+\subsection{Níveis de Teste}
+
+Ainda segundo o Syllabus \cite{istqb2025}, os níveis de teste são cinco:
+
+\begin{itemize}
+    \item Teste de Unidade (ou unitário) é realizado nas fases iniciais, com o objetivo de verificar partes isoladas do sistema para identificar erros rapidamente e facilitar a correção.
+    \item Teste de Integração de Componentes ocorre quando diferentes módulos começam a interagir, sendo utilizado para verificar se a comunicação entre eles acontece corretamente. É essencial para evitar falhas na integração entre partes do sistema.
+    \item Teste de Sistema é executado quando o sistema já está completo, com o objetivo de validar seu funcionamento como um todo, geralmente incluindo teste de ponta a ponta (ou end-to-end). Permite verificar se os requisitos funcionais e não funcionais são atendidos em cenários próximos ao uso real.
+    \item Teste de Integração de Sistema é aplicado quando há necessidade de validar a comunicação com sistemas externos. Esse nível é importante para garantir o correto funcionamento das integrações em ambientes mais próximos do operacional.
+    \item Teste de Aceite ocorre nas etapas finais, com o objetivo de validar se o sistema atende às necessidades do negócio. Ele é essencial para garantir que o software esteja pronto para uso sob a perspectiva do usuário ou do cliente.
+\end{itemize}
+
+Além dos níveis de teste, existem abordagens específicas que definem quando e com qual objetivo os testes são executados, como os testes de regressão e sanity. O teste de regressão tem como objetivo verificar se alterações no sistema não introduziram falhas em funcionalidades já existentes, podendo ser aplicado em diferentes níveis, sendo mais comum em testes automatizados. Já o teste sanity é uma verificação rápida realizada após pequenas alterações, com o intuito de validar se as principais funcionalidades continuam operando conforme o esperado. Em geral, o sanity é aplicado em níveis mais altos, como testes de sistema, por focar em fluxos essenciais do sistema.
+
+\subsection{Pirâmide de Teste}
+
+O Syllabus 4.0 \cite{istqb2025} deixa claro que a Pirâmide de Teste é um modelo que organiza os diferentes tipos de teste de acordo com o nível de granularidade e complexidade, auxiliando na definição de estratégias de automação e na distribuição do esforço de testes. Nesse modelo, cada camada representa um grupo de testes com características específicas. À medida que se sobe na pirâmide, os testes tendem a abranger partes maiores do sistema, tornando-se menos isolados e com maior tempo de execução, como é possível observar na figura abaixo baseado no modelo original da pirâmide de testes \cite{cohn2009}.
+
+\begin{figure}[H]
+    \centering
+    \caption{Pirâmide de Teste}
+    
+    \includegraphics[width=0.8\textwidth]{images/piramide.png}
+    \label{fig:piramide-teste}
+    
+    \small Fonte: A autora, 2026.
+\end{figure}
+
+Na base da pirâmide estão os testes mais simples, rápidos e isolados, que verificam pequenas partes da funcionalidade. Por esse motivo, geralmente são aplicados em maior quantidade para garantir uma cobertura adequada. Na camada intermediária, estão os testes que possuem granularidade média, cobrindo mais de uma unidade de código, mas ainda com certo nível de controle e isolamento. Já a camada superior representa testes mais amplos e complexos, como os testes de ponta a ponta (end-to-end), que validam fluxos completos do sistema. Estes testes costumam ser mais lentos e, por cobrirem uma parte maior da aplicação, são utilizados em menor quantidade.
+
+A quantidade de camadas e sua nomenclatura podem variar conforme o modelo adotado. Uma das propostas mais conhecidas organiza a pirâmide em três níveis: testes de unidade, testes de integração e testes de ponta a ponta, sendo cada nível voltado para objetivos específicos dentro do processo de validação do software.
+
+\subsection{Testes End-to-End}
+
+Os testes end-to-end (E2E), também conhecidos como testes de ponta a ponta ou testes de sistema, têm como objetivo avaliar o funcionamento completo de uma aplicação a partir da integração de seus componentes. Esse tipo de teste busca validar se o sistema, como um todo, atende aos requisitos definidos, exercitando fluxos reais de uso e verificando se os elementos integrados executam corretamente as funções esperadas, como foi citado anteriormente na seção sobre Níveis de Teste.
+
+Além da validação funcional de cenários completos, os testes E2E também podem abranger aspectos não funcionais, como usabilidade e comportamento em um ambiente representativo do uso real. Por esse motivo, são geralmente aplicados em estágios mais avançados do desenvolvimento e podem ser conduzidos por equipes independentes de teste. Dessa forma, esses testes fornecem uma visão geral do sistema, apoiando a verificação de conformidade com requisitos e auxiliando na tomada de decisão sobre sua qualidade e prontidão para uso.
+
+Na estrutura da pirâmide de testes, os testes end-to-end estão posicionados no topo, o que implica maior custo de execução, maior tempo de processamento e maior esforço de manutenção quando comparados aos testes das camadas inferiores. No entanto, essa abordagem apresenta vantagens importantes, como a validação de fluxos completos do sistema, a identificação de falhas que só se manifestam na integração entre múltiplos componentes e a verificação do comportamento da aplicação em condições próximas ao uso real. Dessa forma, apesar de mais custosos, os testes E2E são fundamentais para garantir uma visão mais abrangente da qualidade do sistema.
+
+Dessa forma, este trabalho possui uma abordagem de testes end-to-end (E2E) com o objetivo de validar o comportamento do Portal da Transparência de Pernambuco sob a perspectiva do usuário final.
+
+Como o foco do estudo está na geração automatizada de scripts de teste a partir de engenharia de prompt, a utilização de testes E2E permite avaliar de forma mais realista a capacidade dos Modelos de Linguagem de Grande Escala (LLMs) em compreender, estruturar e implementar cenários que representem interações completas com a aplicação.
+
+\section{Tecnologias e Estrutura da Automação de Testes}
+
+\subsection{Uso do Cypress}
+
+O Cypress é um framework open source desenvolvido inicialmente por Brian Mann, lançado oficialmente em 2017, voltado para automação de testes end-to-end em aplicações web \cite{machado2017,taky2021}. Construído em Node.js e distribuído como módulo npm, utiliza JavaScript para escrita de scripts de teste e traz recursos herdados do jQuery que facilitam a manipulação da árvore DOM, eventos e requisições Ajax \cite{mwaura2021}.
+
+Diferente de outras ferramentas que executam comandos remotamente, o Cypress opera diretamente no navegador, permitindo observar e até alterar o comportamento do navegador em tempo real, o que contribui para testes mais rápidos e precisos \cite{khetarpal2021}. Além disso, a ferramenta oferece recursos como paralelização de testes, geração de relatórios via dashboard, suporte a múltiplos navegadores baseados em Chromium e possibilidade de integração com plugins e serviços pagos, como detecção de flaky tests e integração com ferramentas de gerenciamento de projetos.
+
+O Cypress destaca-se por sua interface intuitiva, facilidade de configuração e possibilidade de realizar diferentes tipos de testes (unitários, de integração e end-to-end), o que o torna especialmente útil para desenvolvedores e profissionais de garantia de qualidade que atuam em aplicações web modernas.
+
+\subsection{Visual Studio Code e Extensões}
+
+De acordo com Barreiros et al. \cite{barreiros2025}, o Visual Studio Code (VS Code) é um editor de código-fonte multiplataforma desenvolvido pela Microsoft, amplamente reconhecido pela sua leveza, flexibilidade e grande variedade de extensões disponíveis na comunidade. Lançado em 2015, o VS Code rapidamente conquistou popularidade entre desenvolvedores de diferentes linguagens, como Python, JavaScript e C/C++, destacando-se também pelos recursos de depuração integrada, suporte a controle de versão com Git e funcionalidades avançadas de edição.
+
+Um dos diferenciais mais relevantes do VS Code está em seu ecossistema de extensões, que possibilita personalizar o ambiente de desenvolvimento conforme as necessidades específicas de cada projeto \cite{microsoft2025}. No contexto do presente trabalho, a escolha do VS Code contribuiu para otimizar a organização dos arquivos do projeto, integrar facilmente o repositório Git, automatizar fluxos de testes e facilitar o desenvolvimento em Python, ampliando a agilidade e produtividade ao longo das etapas de implementação.
+
+Além disso, o VS Code dispõe de diversas extensões que auxiliam no desenvolvimento e na manutenção do código. Dentre as extensões utilizadas neste trabalho, destacam-se: Bracket Pair Colorization Toggler, que melhora a visualização e organização de estruturas aninhadas; Cucumber (Gherkin) Full Support, que oferece suporte à escrita de cenários de teste no padrão Behavior-Driven Development (BDD); Cypress Snippets e ES6 Mocha Snippets, que facilitam a escrita de testes automatizados ao disponibilizar trechos de código reutilizáveis; Fold Plus, que auxilia na organização e navegação em arquivos extensos; e Material Icon Theme que melhora a identificação visual dos arquivos e pastas no ambiente de desenvolvimento.
+
+O VS Code em conjunto com as extensões, contribuíram para tornar o processo de desenvolvimento dos testes automatizados mais estruturado, eficiente e alinhado com as boas práticas de engenharia de software.
+
+\subsection{BDD, Gherkin e Cucumber}
+
+Segundo Sousa et al. \cite{sousa2025gherkin}, o Behavior-Driven Development (BDD) é uma metodologia ágil de desenvolvimento orientada ao comportamento do sistema, que garante que os desenvolvedores, testadores e partes não técnicas interessadas usem a mesma linguagem. Essa abordagem tem contribuído para a melhoria da qualidade de software, uma vez que ele é eficaz na redução de discrepâncias entre requisitos do cliente e a implementação técnica, favorecendo a melhoria da comunicação entre as equipes, o compartilhamento de conhecimento e a construção de visão integrada do sistema, além de funcionar como uma forma de documentação viva e atualizada ao longo do desenvolvimento.
+
+De acordo com Mughal et al. \cite{mughal2024}, a utilização de cenários reutilizáveis em frameworks de teste contribui com a modularidade e a eficiência dos testes, especialmente em ambiente de desenvolvimento ágil. Nesse contexto, diferente das abordagens tradicionais, que podem se concentrar em detalhes técnicos, o BDD prioriza a validação do comportamento esperado do sistema pela perspectiva do usuário.
+
+O Gherkin, por sua vez, é uma linguagem que desempenha papel central na implementação da metodologia BDD, que adota uma sintaxe simples e estruturada baseada em texto natural. Por meio de palavras-chave padronizadas, o Gherkin permite a descrição de cenários de teste de forma compreensível para humanos e passível de automação \cite{sousa2025gherkin}. No contexto de testes de software, Elias \cite{elias2023} cita que o Gherkin tem a função de padronizar a forma de descrever especificações de cenários, baseado na regra de negócio, estruturado em forma de “passo a passo” que especifica cada interação do usuário com o sistema.
+
+A estrutura dos cenários em Gherkin é composta por palavras-chave que representam etapas do comportamento esperado: Dado (Given), que define as pré-condições; Quando (When), que representa a ação executada; Então (Then), que valida o resultado esperado; e E (And), utilizado para complementar etapas do fluxo. Esses cenários são organizados em arquivos com extensão .feature, que descrevem funcionalidades e seus respectivos comportamentos por meio de cenários estruturados por meio de outras palavras-chave: Funcionalidade (Feature) e Cenário (Scenario).
+
+\begin{figure}[H]
+    \centering
+    \caption{Arquivo portal\_da\_transparencia\_acessibilidade.feature}
+    
+    \includegraphics[width=0.8\textwidth]{images/portal_da_transparencia_acessibilidade.png}
+    \label{fig:feature}
+    
+    \small Fonte: A autora, 2026.
+\end{figure}
+
+Após a definição dos cenários, é necessário programar os steps, responsáveis por executar as ações descritas, como cliques e validações, por exemplo. Essa programação é realizada na linguagem de programação adotada no projeto, no caso deste trabalho, o JavaScript integrado ao framework de testes Cypress.
+
+\begin{figure}[H]
+    \centering
+    \caption{Arquivo comuns.js}
+    
+    \includegraphics[width=0.8\textwidth]{images/comuns.png}
+    \label{fig:comuns}
+    
+    \small Fonte: A autora, 2026.
+\end{figure}
+
+Para viabilizar a integração entre especificação e execução, utiliza-se o Cucumber, uma ferramenta de apoio à automação de testes que oferece suporte ao BDD. Essa ferramenta interpreta os cenários descritos em linguagem natural, por meio do Gherkin e estabelece a correspondência entre as etapas descritas e as implementações em código que executam as ações no sistema \cite{cucumber2024}. Dessa forma, atua como um elo entre a definição dos requisitos e a validação automatizada, permitindo maior rastreabilidade, legibilidade e alinhamento entre as equipes envolvidas no processo de desenvolvimento.
+
+\subsection{Page Object Model}
+
+Enquanto o BDD, com o uso do Gherkin e do Cucumber, facilita a organização dos cenários de teste a partir do comportamento esperado do sistema, o Page Object Model (POM) atua na estruturação do código responsável pela execução desses testes. Segundo Faustino \cite{faustino2025}, o POM é um padrão de projeto que separa a lógica de teste e a estrutura da interface da aplicação, mantendo a organização.
+
+Essa abordagem busca diminuir a dependência dos testes automatizados em relação às mudanças de interface gráfica, algo comum em aplicações web. Dessa forma, o objetivo de utilizar Page Objects é organizar a inspeção dos elementos na tela, de modo que os métodos que realizam ações nestes elementos sejam simplificados, de acordo com Souza \cite{souza2025pom}.
+
+O POM é amplamente utilizado no desenvolvimento de testes automatizados, uma vez que proporciona uma organização eficiente e modular do código, o que contribui para a redução do esforço de manutenção e maior reutilização dos componentes de teste. Em cenários onde diversos testes interagem com as mesmas páginas ou elementos, essa abordagem evita duplicação de código e facilita a atualização de testes quando existem alterações na interface \cite{faustino2025}.
+
+No contexto deste trabalho, o POM foi utilizado para estruturar os scripts automatizados desenvolvidos com Cypress, permitindo maior clareza, padronização e escalabilidade, essenciais para a comparação entre diferentes estratégias de testes.
+
+\subsection{Estrutura dos Scripts Automatizados}
+
+A estrutura dos scripts automatizados desenvolvidos neste trabalho foi organizada com o objetivo de facilitar a manutenção, reutilização e escalabilidade dos testes. Para isso, foi adotada uma arquitetura baseada na separação entre cenários de teste, implementação dos steps e centralização dos elementos da interface.
+
+Os cenários foram descritos em arquivos com extensão \texttt{.feature}, escritos em linguagem Gherkin, contendo os fluxos de interação e os comportamentos esperados da aplicação. Esses arquivos representam a camada de especificação dos testes e permitem uma leitura mais próxima da linguagem natural.
+
+As implementações dos steps foram desenvolvidas em arquivos JavaScript integrados ao Cypress e ao Cucumber, sendo responsáveis por executar as ações descritas nos cenários, como cliques, navegação entre páginas e validações da interface.
+
+Além disso, foi utilizado o padrão Page Object Model (POM) para organizar os elementos da aplicação e os métodos de interação. Dessa forma, os seletores e funções relacionadas às páginas foram centralizados em arquivos específicos, reduzindo a duplicação de código e facilitando futuras manutenções.
+
+A estrutura do projeto também foi organizada em diretórios separados para features, step definitions, pages e arquivos de configuração, permitindo maior padronização e clareza durante o desenvolvimento dos testes automatizados.
+
+\section{Fundamentos de Inteligência Artificial e Engenharia de Prompt}
+
+\subsection{Inteligência Artificial e Aplicações}
+
+Definir o que é Inteligência Artificial (IA) não é uma tarefa simples, pois ao longo das últimas décadas diferentes autores propuseram visões distintas sobre seu significado e seus objetivos. De acordo com Haugeland (1985), a IA pode ser entendida como a construção de sistemas que “pensam como seres humanos”, ou seja, máquinas capazes de processar informações de forma semelhante à mente humana. Já Kurzweil (1990) descreve a IA como a criação de sistemas que “atuam como seres humanos”, desempenhando funções que exigem inteligência quando realizadas por pessoas.
+
+Por outro lado, existem linhas de pensamento que buscam um ideal de racionalidade, medindo o sucesso do sistema não pela semelhança com o comportamento humano, mas pela capacidade de tomar decisões corretas com base nas informações disponíveis. Nesse sentido, Chamiak e McDermott (1985) defendem o desenvolvimento de sistemas que “pensam racionalmente”, utilizando modelos computacionais para simular as faculdades mentais.
+
+Conforme observado por Russell e Norvig (2004), algumas linhas de pensamento concentram-se no processo de raciocínio e avaliam o sucesso pela semelhança ao desempenho humano, enquanto outras priorizam o comportamento apresentado pelo sistema e medem pela capacidade de alcançar um ideal abstrato de racionalidade.
+
+A integração dessas abordagens permitiu que a IA avançasse não apenas em áreas teóricas, mas também em aplicações práticas que hoje impactam setores como saúde, indústria, educação e, no contexto deste trabalho, a automação de testes de software.
+
+\subsection{Google Gemini}
+
+De acordo com a Google \cite{google2025gemini}, o Gemini é a interface de um modelo de linguagem de grande escala (LLM) multimodal, ou seja, capaz de processar e gerar conteúdos em diferentes formatos, como texto, áudio e imagens. Lançado em 2023 com o nome Bard, ele vem sendo utilizado para apoiar atividades como depuração de problemas de código, aprendizagem de conceitos difíceis e auxílio na escrita de textos e e-mails. 
+
+Segundo Tagawa et al. \cite{tagawa2025}, o Gemini é um dos modelos generativos mais avançados da atualidade e se diferencia pela capacidade de combinar linguagem natural e visão computacional para tarefas complexas, como análise de imagens e apoio à diagnósticos, demonstrando a versatilidade em diferentes ambiente profissionais.
+
+No contexto de teste de software, é possível citar o artigo \textit{Turning Manual Tasks into Actions: Assessing the Effectiveness of Gemini-generated Selenium Tests}, publicado na 2ª conferência Internacional ACM/IEEE sobre Software com Inteligência Artificial (AIware). O estudo analisa o uso de LLMs na geração de scripts de testes com Selenium, a partir de descrições em linguagem natural. 
+
+Os resultados indicaram que o Gemini apresentou bom desempenho na geração de scripts automatizados de teste, com sucesso em tarefas simples, como cliques e preenchimentos de formulários. No entanto, o modelo demonstrou dificuldades em cenários complexos e dinâmicos, o que pode impactar na precisão dos testes gerados.
+
+De modo geral, o trabalho concluiu que os LLMs possuem potencial para reduzir o esforço manual da automação de testes, desde que tenha uma validação humana e aprimoramento das estratégias de engenharia de prompt para garantir uma maior precisão e confiabilidade nos resultados \cite{peixoto2025}.
+
+Diante desse contexto, o Gemini foi escolhido como modelo de linguagem base para a execução deste trabalho, considerando sua relevância atual, capacidade multimodal e aplicabilidade no apoio à geração de scripts de testes automatizados.
+
+\subsection{Engenharia de Prompt}
+
+Os modelos de linguagem transformam entradas de texto simples em saídas complexas, e esse processo pode ser facilitado por instruções estruturadas para orientar o comportamento das LLMs. Essa prática deu origem à engenharia de prompt que é um conjunto de técnicas e métodos para projetar, escrever e otimizar instruções para Modelos de Linguagem Generativos, de modo que as respostas do modelo sejam precisas, concretas replicáveis e factualmente corretas \cite{nascimento2024}.
+
+Nascimento \cite{nascimento2024} ainda cita o uso de diferentes estratégias para a elaboração de prompts, como prompts diretos, baseados em exemplos, com corrente de pensamento e abordagens. além disso, os prompts podem ser classificados por estrutura, finalidade e nível de complexidade, variando de instruções simples a solicitações mais elaboradas que orientam o raciocínio do modelo.
+
+A Engenharia de Prompt também é caracterizada por seu caráter iterativo, exigindo melhorias contínuas para alcançar melhores resultados. Técnicas como contextualização, definição de persona, especificação de formato de saída e uso de exemplos contribuem para respostas mais eficazes. Por outro lado, prompts mal elaborados podem gerar respostas imprecisas, ambíguas ou tendenciosas, sendo necessária a verificação das informações produzidas.
+
+Desse modo, Nascimento \cite{nascimento2025} destaca a clareza, objetividade e especificidade como fatores essenciais na construção de prompts melhores. Essa prática permite explorar o potencial dos modelos de linguagem, ampliando ainda mais a aplicação em diferentes áreas.
+
+\subsection{Large Language Models aplicada a Testes}
+
+Um Modelo de Linguagem de Grande Escala (Large Language Model), é um modelo de inteligência artificial que passa por treinamento com linguagem natural, o que permite que esses modelos desenvolvam a habilidade de capturar relações semânticas e contextuais complexas em grandes volumes, de acordo com Oliveira \cite{oliveira2025}.
+
+Oliveira \cite{oliveira2025} ainda afirma que em vez de comandos rígidos, os desenvolvedores descrevem suas intenções em texto e o modelo responde com uma solução provável. Essa capacidade permite aplicações inovadoras em vários cenários diferentes, com processamento de linguagem natural e produção textual automatizada.
+
+A aplicação da LLM no contexto de teste de software tem se consolidado como um campo promissor de pesquisa e desenvolvimento dentro da engenharia de software. De modo geral, a IA busca construir sistemas capazes de executar tarefas que, tradicionalmente, exigiriam algum nível de inteligência humana. No âmbito dos testes de software, essa tecnologia abre espaço para ganhos significativos em eficiência, precisão e cobertura dos processos de teste \cite{maia2023}.
+
+De acordo com Maia et al. \cite{maia2023}, a IA tem sido aplicada de maneira cada vez mais relevante em diferentes etapas do ciclo de teste, como na automação da geração de casos de teste, na detecção de defeitos e na priorização de cenários. Entre as aplicações recentes, destacam-se estudos exploratórios que utilizam modelos de linguagem, como o ChatGPT, para gerar testes unitários automaticamente, demonstrando o potencial dessas ferramentas para reduzir esforço manual e tempo de desenvolvimento.
+
+No entanto, apesar dos avanços, ainda existem lacunas na literatura quando o foco se volta para a geração automatizada de testes de aceitação, que exigem maior aderência ao comportamento esperado do sistema sob a perspectiva do usuário final. Como apontam Maia et al. \cite{maia2023}, ainda são necessários estudos que avaliem se o uso de IA nessa etapa consegue manter a qualidade, clareza e cobertura que são características essenciais para garantir que o software atenda aos requisitos definidos pelo cliente.
+
+Assim, a integração de técnicas de LLM nos processos de teste representa não apenas uma inovação tecnológica, mas também um caminho para repensar o papel do testador, que passa a assumir uma função mais estratégica, utilizando essas ferramentas como apoio na geração e análise de artefatos de teste.
+
+\section{Acessibilidade Web em Plataformas Governamentais}
+
+A acessibilidade digital é a capacidade de plataformas, aplicativos e sistemas serem utilizados por todas as pessoas, independentemente de limitações físicas, sensoriais ou cognitivas. A Lei Brasileira de Inclusão (Lei nº 13.146/2015) estabelece que a acessibilidade em plataformas digitais governamentais é obrigatória, garantindo a inclusão e o acesso universal à informação.
+
+O trabalho de \citeonline{nunes2025} evidencia que serviços públicos digitais apresentam barreiras de acessibilidade, mesmo quando são prioritários, indicando a necessidade de avaliações contínuas. Dessa forma, a análise de um portal de transparência estadual permite investigar, em um cenário real, como essas barreiras podem impactar o acesso à informação por diferentes perfis de usuários.
+
+O estudo de \citeonline{carvalho2025} destaca a importância dos sistemas de governo aberto e transparência pública como instrumentos essenciais para o fortalecimento da cidadania e do controle social. Segundo os autores, essas plataformas precisam disponibilizar informações de maneira acessível e compreensível para serem efetivas, o que reforça a necessidade de garantir não apenas a disponibilidade dos dados, mas também sua usabilidade por toda a população.
+
+Além disso, o portal selecionado oferece um ambiente propício para a aplicação de técnicas de automação de testes, uma vez que possui diversos fluxos de interação, como consultas com filtros, navegação entre diferentes categorias de dados e visualização de informações detalhadas. Esses elementos possibilitam a construção de cenários de teste que avaliam simultaneamente aspectos funcionais e requisitos de acessibilidade.
+
+Dessa forma, o Portal da Transparência do Estado de Pernambuco foi escolhido como a plataforma central para os testes automatizados deste trabalho por se tratar de um sistema público que precisa garantir que os cidadãos com diferentes limitações consigam acessar informações de forma autônoma.
